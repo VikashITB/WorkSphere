@@ -134,7 +134,7 @@ Integration tests (`apps/api/test/integration.test.ts`) run against **real Postg
 
 **Mutation checks.** AI-written tests can pass for the wrong reason, so each critical safeguard was deliberately removed to confirm a test fails (version predicate, commit-before-event, `ON CONFLICT`, `org_id` filter, family revocation). All five caused failures. Details: `docs/mutation-testing.md` [VERIFY file exists].
 
-Other suites: FastAPI pytest (health, readiness, auth, validation), web component tests. [VERIFY: state honest counts of meaningful web tests.]
+Other suites: FastAPI pytest (health, readiness, auth, validation), web component tests (39 total: 24 behavioral and 15 render-only/trivial). The current web slice has no task-edit form, PATCH client, 409 conflict banner, or "reload latest" action; adding those tests would require adding a product feature, which is out of scope for this repository.
 
 **Bugs the real-database tests caught:** JWT user ID read from the wrong claim (null `actor_id`), cross-tenant update returning 409 instead of 404, and BullMQ rejecting job IDs containing `:`.
 
