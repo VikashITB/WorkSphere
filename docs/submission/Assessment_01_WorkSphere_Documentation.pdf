@@ -1,0 +1,955 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R 24 0 R 26 0 R 28 0 R 30 0 R 32 0 R 34 0 R 36 0 R 38 0 R 40 0 R 42 0 R 44 0 R] /Count 20 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Length 352 >>
+stream
+q
+0.16 0.22 0.34 rg
+30 806 535 3 re
+f
+Q
+0.16 0.22 0.34 rg
+BT /F2 11 Tf 65 560 Td (WORKSPHERE) Tj ET
+0.16 0.22 0.34 rg
+BT /F2 28 Tf 65 500 Td (WorkSphere) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 10 Tf 65 455 Td (TAYANA ACADEMY | TECHNICAL HANDS-ON PROJECT ASSESSMENT) Tj ET
+0.45 0.48 0.55 rg
+BT /F1 8 Tf 48 30 Td (WorkSphere - Assessment 01 | Page 1 of 20) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 2417 >>
+stream
+q
+0.16 0.22 0.34 rg
+30 806 535 3 re
+f
+Q
+0.16 0.22 0.34 rg
+BT /F2 18 Tf 48 778 Td (TABLE OF CONTENTS) Tj ET
+0.25 0.29 0.36 rg
+BT /F2 10 Tf 48 754 Td (Assessment 01 - Frontend Architecture  ................................................  4) Tj ET
+0.25 0.29 0.36 rg
+BT /F2 10 Tf 48 739 Td (Table of contents  ................................................  5) Tj ET
+0.25 0.29 0.36 rg
+BT /F2 10 Tf 48 724 Td (1. Executive summary  ................................................  6) Tj ET
+0.25 0.29 0.36 rg
+BT /F2 10 Tf 48 709 Td (2. Objectives and scope  ................................................  7) Tj ET
+0.25 0.29 0.36 rg
+BT /F2 10 Tf 48 694 Td (3. Technology stack  ................................................  8) Tj ET
+0.25 0.29 0.36 rg
+BT /F2 10 Tf 48 679 Td (4. Application architecture  ................................................  9) Tj ET
+0.25 0.29 0.36 rg
+BT /F2 10 Tf 48 664 Td (5. Role-based workspaces  ................................................  10) Tj ET
+0.25 0.29 0.36 rg
+BT /F2 10 Tf 48 649 Td (6. Navigation and protected routes  ................................................  11) Tj ET
+0.25 0.29 0.36 rg
+BT /F2 10 Tf 48 634 Td (7. Authentication and authorization  ................................................  12) Tj ET
+0.25 0.29 0.36 rg
+BT /F2 10 Tf 48 619 Td (8. Main application features  ................................................  13) Tj ET
+0.25 0.29 0.36 rg
+BT /F2 10 Tf 48 604 Td (9. Forms and validation  ................................................  14) Tj ET
+0.25 0.29 0.36 rg
+BT /F2 10 Tf 48 589 Td (10. Responsive design  ................................................  15) Tj ET
+0.25 0.29 0.36 rg
+BT /F2 10 Tf 48 574 Td (11. Project folder structure  ................................................  16) Tj ET
+0.25 0.29 0.36 rg
+BT /F2 10 Tf 48 559 Td (12. Local setup  ................................................  17) Tj ET
+0.25 0.29 0.36 rg
+BT /F2 10 Tf 48 544 Td (13. Automated testing approach  ................................................  18) Tj ET
+0.25 0.29 0.36 rg
+BT /F2 10 Tf 48 529 Td (14. Design decisions and known limitations  ................................................  19) Tj ET
+0.25 0.29 0.36 rg
+BT /F2 10 Tf 48 514 Td (15. Repository and commit information  ................................................  20) Tj ET
+0.45 0.48 0.55 rg
+BT /F1 8 Tf 48 30 Td (WorkSphere - Assessment 01 | Page 2 of 20) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 240 >>
+stream
+q
+0.16 0.22 0.34 rg
+30 806 535 3 re
+f
+Q
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 778 Td (# WorkSphere) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 763 Td () Tj ET
+0.45 0.48 0.55 rg
+BT /F1 8 Tf 48 30 Td (WorkSphere - Assessment 01 | Page 3 of 20) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Length 787 >>
+stream
+q
+0.16 0.22 0.34 rg
+30 806 535 3 re
+f
+Q
+0.16 0.22 0.34 rg
+BT /F2 18 Tf 48 778 Td (Assessment 01 - Frontend Architecture) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 754 Td () Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 747 Td (Submitted by: Vikash Kumar Gupta) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 732 Td (Repository: https://github.com/VikashITB/WorkSphere) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 717 Td (Document type: Technical project documentation) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 702 Td (Verification date: 30 November 2026 \(Asia/Calcutta\)) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 687 Td () Tj ET
+0.82 0.84 0.89 RG
+45 680 m 550 680 l S
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 664 Td () Tj ET
+0.45 0.48 0.55 rg
+BT /F1 8 Tf 48 30 Td (WorkSphere - Assessment 01 | Page 4 of 20) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 11 0 R >>
+endobj
+13 0 obj
+<< /Length 1479 >>
+stream
+q
+0.16 0.22 0.34 rg
+30 806 535 3 re
+f
+Q
+0.16 0.22 0.34 rg
+BT /F2 18 Tf 48 778 Td (Table of contents) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 754 Td () Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 747 Td (  1. Executive summary) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 732 Td (  2. Objectives and scope) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 717 Td (  3. Technology stack) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 702 Td (  4. Application architecture) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 687 Td (  5. Role-based workspaces) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 672 Td (  6. Navigation and protected routes) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 657 Td (  7. Authentication and authorization) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 642 Td (  8. Main application features) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 627 Td (  9. Forms and validation) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 612 Td (  10. Responsive design) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 597 Td (  11. Project folder structure) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 582 Td (  12. Local setup) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 567 Td (  13. Automated testing) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 552 Td (  14. Design decisions and limitations) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 537 Td (  15. Repository and commit information) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 522 Td () Tj ET
+0.45 0.48 0.55 rg
+BT /F1 8 Tf 48 30 Td (WorkSphere - Assessment 01 | Page 5 of 20) Tj ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 13 0 R >>
+endobj
+15 0 obj
+<< /Length 1333 >>
+stream
+q
+0.16 0.22 0.34 rg
+30 806 535 3 re
+f
+Q
+0.16 0.22 0.34 rg
+BT /F2 18 Tf 48 778 Td (1. Executive summary) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 754 Td () Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 747 Td (WorkSphere is a Next.js App Router frontend for a multi-tenant project-management and) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 732 Td (workflow platform. Assessment 01 focuses on frontend architecture: role-specific workspace) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 717 Td (shells, protected route groups, reusable UI components, demo workspace views, validated) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 702 Td (forms, responsive layouts, and automated checks.) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 687 Td () Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 680 Td (The repository currently uses synthetic demonstration data. It does not demonstrate a) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 665 Td (production database, live API integration, deployment, or real user authentication. The) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 650 Td (assessment implementation intentionally makes these boundaries visible in the UI and) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 635 Td (documentation.) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 620 Td () Tj ET
+0.45 0.48 0.55 rg
+BT /F1 8 Tf 48 30 Td (WorkSphere - Assessment 01 | Page 6 of 20) Tj ET
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 15 0 R >>
+endobj
+17 0 obj
+<< /Length 1859 >>
+stream
+q
+0.16 0.22 0.34 rg
+30 806 535 3 re
+f
+Q
+0.16 0.22 0.34 rg
+BT /F2 18 Tf 48 778 Td (2. Objectives and scope) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 754 Td () Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 747 Td (The assessed scope is a frontend architecture that supports four workspace roles,) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 732 Td (role-specific navigation, reusable dashboards and pages, server-side session checks,) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 717 Td (client-side interactions, and a maintainable feature-oriented source layout.) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 702 Td () Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 695 Td (Included scope:) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 680 Td () Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 673 Td (  - App Router route organization for admin, owner, manager, and member workspaces.) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 658 Td (  - Protected workspace layouts using the existing session and role utilities.) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 643 Td (  - Dashboard, organization, directory, project, team, member, task, milestone, notification, settings, and form demonstrations.) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 628 Td (  - Search/filter interactions in directory-style views.) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 613 Td (  - Validation tests, linting, TypeScript checking, and production build verification.) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 598 Td () Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 591 Td (Out of scope or not verified: persistent storage, production identity provider integration,) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 576 Td (live backend APIs, deployment, real user records, and browser screenshots.) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 561 Td () Tj ET
+0.45 0.48 0.55 rg
+BT /F1 8 Tf 48 30 Td (WorkSphere - Assessment 01 | Page 7 of 20) Tj ET
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 17 0 R >>
+endobj
+19 0 obj
+<< /Length 1566 >>
+stream
+q
+0.16 0.22 0.34 rg
+30 806 535 3 re
+f
+Q
+0.16 0.22 0.34 rg
+BT /F2 18 Tf 48 778 Td (3. Technology stack) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 754 Td () Tj ET
+0.25 0.29 0.36 rg
+BT /F1 8 Tf 48 747 Td (Technology  |  Verified use) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 8 Tf 48 732 Td (Next.js 16.4.6  |  App Router application, layouts, pages, server actions, build) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 8 Tf 48 717 Td (React 19.3.0  |  UI components and client interactions) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 8 Tf 48 702 Td (TypeScript  |  Static typing and tsc --noEmit validation) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 8 Tf 48 687 Td (Tailwind CSS 4.3.3  |  Utility-first styling in globals.css and components) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 8 Tf 48 672 Td (React Hook Form  |  Project form state and submission handling) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 8 Tf 48 657 Td (Zod 4.6.7  |  Project and login schema validation) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 8 Tf 48 642 Td (@hookform/resolvers  |  React Hook Form/Zod integration) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 8 Tf 48 627 Td (jose  |  Signed JWT session creation and verification) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 8 Tf 48 612 Td (lucide-react  |  Interface icons) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 8 Tf 48 597 Td (Vitest + Testing Library  |  Automated component, schema, navigation, and permission tests) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 8 Tf 48 582 Td (server-only  |  Server-only session module boundary) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 567 Td () Tj ET
+0.45 0.48 0.55 rg
+BT /F1 8 Tf 48 30 Td (WorkSphere - Assessment 01 | Page 8 of 20) Tj ET
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 19 0 R >>
+endobj
+21 0 obj
+<< /Length 2729 >>
+stream
+q
+0.16 0.22 0.34 rg
+30 806 535 3 re
+f
+Q
+0.16 0.22 0.34 rg
+BT /F2 18 Tf 48 778 Td (4. Application architecture) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 754 Td () Tj ET
+0.16 0.22 0.34 rg
+BT /F2 13 Tf 48 747 Td (Next.js App Router) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 723 Td () Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 716 Td (Routes live below apps/web/src/app. Role segments use separate layouts:) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 701 Td () Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 694 Td (  - app/admin/layout.tsx) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 679 Td (  - app/owner/layout.tsx) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 664 Td (  - app/manager/layout.tsx) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 649 Td (  - app/member/layout.tsx) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 634 Td () Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 627 Td (Each layout wraps its children in ProtectedWorkspace with the required role. Pages are) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 612 Td (colocated below the matching route segment, for example app/owner/projects/page.tsx.) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 597 Td () Tj ET
+0.16 0.22 0.34 rg
+BT /F2 13 Tf 48 590 Td (Feature-based organization) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 566 Td () Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 559 Td (Reusable application behavior is separated into src/features, including dashboard,) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 544 Td (authentication, projects, admin pages, and shared workspace pages. Shared visual and form) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 529 Td (primitives live under src/components; session, permissions, and navigation configuration) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 514 Td (live under src/lib.) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 499 Td () Tj ET
+0.16 0.22 0.34 rg
+BT /F2 13 Tf 48 492 Td (Shared shell and server/client split) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 468 Td () Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 461 Td (WorkspaceShell is a client component because it manages mobile navigation state and active) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 446 Td (pathname styling. ProtectedWorkspace is server-only and performs the role check before) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 431 Td (rendering the shell. Dashboard and route page entry points are server components by default;) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 416 Td (interactive directory and workspace views opt into client components for local search/filter) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 401 Td (state. The session module is explicitly marked server-only.) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 386 Td () Tj ET
+0.45 0.48 0.55 rg
+BT /F1 8 Tf 48 30 Td (WorkSphere - Assessment 01 | Page 9 of 20) Tj ET
+endstream
+endobj
+22 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 21 0 R >>
+endobj
+23 0 obj
+<< /Length 1247 >>
+stream
+q
+0.16 0.22 0.34 rg
+30 806 535 3 re
+f
+Q
+0.16 0.22 0.34 rg
+BT /F2 18 Tf 48 778 Td (5. Role-based workspaces) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 754 Td () Tj ET
+0.25 0.29 0.36 rg
+BT /F1 8 Tf 48 747 Td (Role  |  Workspace  |  Main purpose) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 8 Tf 48 732 Td (Platform Administrator  |  Platform Console  |  Platform-level organizations, users, audit view, and settings) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 8 Tf 48 717 Td (Organization Owner  |  Acme Corporation  |  Organization overview, projects, teams, members, and settings) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 8 Tf 48 702 Td (Project Manager  |  Acme Corporation  |  Project delivery, tasks, milestones, and team workload) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 8 Tf 48 687 Td (Team Member  |  Acme Corporation  |  Personal dashboard, tasks, projects, and notifications) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 672 Td () Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 665 Td (The values shown in the current navigation configuration are synthetic demo identities, not) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 650 Td (production user records.) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 635 Td () Tj ET
+0.45 0.48 0.55 rg
+BT /F1 8 Tf 48 30 Td (WorkSphere - Assessment 01 | Page 10 of 20) Tj ET
+endstream
+endobj
+24 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 23 0 R >>
+endobj
+25 0 obj
+<< /Length 1911 >>
+stream
+q
+0.16 0.22 0.34 rg
+30 806 535 3 re
+f
+Q
+0.16 0.22 0.34 rg
+BT /F2 18 Tf 48 778 Td (6. Navigation and protected routes) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 754 Td () Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 747 Td (Navigation is defined in apps/web/src/lib/navigation.ts as a workspaceConfig record keyed by) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 732 Td (WorkspaceRole. WorkspaceShell maps navigation icon names to Lucide icons, marks the current) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 717 Td (route with aria-current="page", and provides a responsive mobile drawer.) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 702 Td () Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 695 Td (Verified destination groups:) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 680 Td () Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 673 Td (  - Platform Administrator: /admin/dashboard, /admin/organizations, /admin/users, /admin/audit-logs, /admin/settings.) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 658 Td (  - Organization Owner: /owner/dashboard, /owner/projects, /owner/teams, /owner/members, /owner/settings.) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 643 Td (  - Project Manager: /manager/dashboard, /manager/projects, /manager/tasks, /manager/milestones, /manager/team.) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 628 Td (  - Team Member: /member/dashboard, /member/tasks, /member/projects, /member/notifications.) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 613 Td () Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 606 Td (The production build route manifest generated all of these destinations. This confirms route) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 591 Td (compilation and registration; it is not a substitute for an authenticated browser) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 576 Td (walkthrough.) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 561 Td () Tj ET
+0.45 0.48 0.55 rg
+BT /F1 8 Tf 48 30 Td (WorkSphere - Assessment 01 | Page 11 of 20) Tj ET
+endstream
+endobj
+26 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 25 0 R >>
+endobj
+27 0 obj
+<< /Length 2316 >>
+stream
+q
+0.16 0.22 0.34 rg
+30 806 535 3 re
+f
+Q
+0.16 0.22 0.34 rg
+BT /F2 18 Tf 48 778 Td (7. Authentication and authorization) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 754 Td () Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 747 Td (src/lib/auth/session.ts creates and verifies a signed HS256 JWT with jose. The token) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 732 Td (contains the role and organization ID, uses the user ID as JWT subject, and sets issuer) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 717 Td (worksphere and audience worksphere-web. Session duration is 30 minutes.) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 702 Td () Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 695 Td (The session is stored in the worksphere_session cookie with httpOnly: true, sameSite: "lax",) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 680 Td (path: "/", a 30-minute maxAge, and secure: true when NODE_ENV is production. The configured) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 665 Td (secret is read from WORKSPHERE_SESSION_SECRET, decoded from base64, and must be exactly 32) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 650 Td (bytes.) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 635 Td () Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 628 Td (requireRole redirects unauthenticated users to /login, and redirects sessions whose role is) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 613 Td (not in the allowed list to /unauthorized. Each role layout calls ProtectedWorkspace, which) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 598 Td (calls requireRole\([role]\); therefore an owner route does not accept a manager or member) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 583 Td (session through that layout.) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 568 Td () Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 561 Td (The current login form is explicitly a development demonstration. demoLogin is disabled in) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 546 Td (production and unless WORKSPHERE_ENABLE_DEMO_AUTH=true. It selects a synthetic role and) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 531 Td (identity and must not be treated as production authentication or an identity-verification) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 516 Td (system.) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 501 Td () Tj ET
+0.45 0.48 0.55 rg
+BT /F1 8 Tf 48 30 Td (WorkSphere - Assessment 01 | Page 12 of 20) Tj ET
+endstream
+endobj
+28 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 27 0 R >>
+endobj
+29 0 obj
+<< /Length 1634 >>
+stream
+q
+0.16 0.22 0.34 rg
+30 806 535 3 re
+f
+Q
+0.16 0.22 0.34 rg
+BT /F2 18 Tf 48 778 Td (8. Main application features) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 754 Td () Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 747 Td (  - Role-specific dashboard overview with statistics, project progress, and recent activity.) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 732 Td (  - Platform organization directory with organization type, status, member count, project count, search, and empty state.) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 717 Td (  - Platform user directory with name, email, role, organization, status, search, and empty state.) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 702 Td (  - Organization Owner projects, teams, members, and settings pages.) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 687 Td (  - Project Manager projects, tasks, milestones, and team pages.) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 672 Td (  - Team Member tasks, projects, and notifications pages.) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 657 Td (  - Admin audit-log and settings demonstration pages.) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 642 Td (  - New project form demonstration with reset, loading state, local validation success, and no database persistence.) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 627 Td () Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 620 Td (All listed records are fictional demonstration data and are not connected to a production) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 605 Td (data source.) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 590 Td () Tj ET
+0.45 0.48 0.55 rg
+BT /F1 8 Tf 48 30 Td (WorkSphere - Assessment 01 | Page 13 of 20) Tj ET
+endstream
+endobj
+30 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 29 0 R >>
+endobj
+31 0 obj
+<< /Length 1145 >>
+stream
+q
+0.16 0.22 0.34 rg
+30 806 535 3 re
+f
+Q
+0.16 0.22 0.34 rg
+BT /F2 18 Tf 48 778 Td (9. Forms and validation) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 754 Td () Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 747 Td (The project form uses React Hook Form with zodResolver\(projectSchema\). The schema trims and) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 732 Td (validates a project name \(3-80 characters\), description \(maximum 300 characters\), and) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 717 Td (priority \(low, medium, or high\). The submission message explicitly states that the validated) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 702 Td (form is a local demonstration and is not saved to a database.) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 687 Td () Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 680 Td (The login schema validates the selected workspace role. Server action demoLogin rejects) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 665 Td (invalid role values and refuses demo authentication in production.) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 650 Td () Tj ET
+0.45 0.48 0.55 rg
+BT /F1 8 Tf 48 30 Td (WorkSphere - Assessment 01 | Page 14 of 20) Tj ET
+endstream
+endobj
+32 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 31 0 R >>
+endobj
+33 0 obj
+<< /Length 1062 >>
+stream
+q
+0.16 0.22 0.34 rg
+30 806 535 3 re
+f
+Q
+0.16 0.22 0.34 rg
+BT /F2 18 Tf 48 778 Td (10. Responsive design) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 754 Td () Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 747 Td (The UI uses Tailwind responsive utilities, fluid content widths, grid breakpoints, wrapping) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 732 Td (controls, mobile navigation drawer behavior, and horizontally scrollable data tables where) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 717 Td (tabular content needs a minimum width. The shell uses a fixed desktop sidebar and a mobile) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 702 Td (overlay/drawer below the large breakpoint. Automated tests do not replace manual viewport) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 687 Td (testing; the evidence report includes a checklist for screenshots and manual viewport) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 672 Td (confirmation.) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 657 Td () Tj ET
+0.45 0.48 0.55 rg
+BT /F1 8 Tf 48 30 Td (WorkSphere - Assessment 01 | Page 15 of 20) Tj ET
+endstream
+endobj
+34 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 33 0 R >>
+endobj
+35 0 obj
+<< /Length 1592 >>
+stream
+q
+0.16 0.22 0.34 rg
+30 806 535 3 re
+f
+Q
+0.16 0.22 0.34 rg
+BT /F2 18 Tf 48 778 Td (11. Project folder structure) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 754 Td () Tj ET
+0.25 0.29 0.36 rg
+BT /F1 8 Tf 48 747 Td (WorkSphere/) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 8 Tf 48 732 Td (?? README.md) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 8 Tf 48 717 Td (?? apps/web/) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 8 Tf 48 702 Td (   ?? src/app/                 # App Router layouts and routes) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 8 Tf 48 687 Td (   ?? src/components/          # Shared shell, auth, and form components) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 8 Tf 48 672 Td (   ?? src/features/            # Dashboard, auth, projects, admin, workspace features) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 8 Tf 48 657 Td (   ?? src/lib/auth/             # JWT session and cookie handling) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 8 Tf 48 642 Td (   ?? src/lib/permissions/      # Role checks) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 8 Tf 48 627 Td (   ?? src/lib/navigation.ts     # Role navigation configuration) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 8 Tf 48 612 Td (   ?? src/types/                # Workspace and navigation types) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 8 Tf 48 597 Td (   ?? tests/setup.ts            # Testing Library setup) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 8 Tf 48 582 Td (   ?? package.json) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 8 Tf 48 567 Td (   ?? tsconfig.json) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 8 Tf 48 552 Td (   ?? .env.example) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 537 Td () Tj ET
+0.45 0.48 0.55 rg
+BT /F1 8 Tf 48 30 Td (WorkSphere - Assessment 01 | Page 16 of 20) Tj ET
+endstream
+endobj
+36 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 35 0 R >>
+endobj
+37 0 obj
+<< /Length 2396 >>
+stream
+q
+0.16 0.22 0.34 rg
+30 806 535 3 re
+f
+Q
+0.16 0.22 0.34 rg
+BT /F2 18 Tf 48 778 Td (12. Local setup) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 754 Td () Tj ET
+0.16 0.22 0.34 rg
+BT /F2 13 Tf 48 747 Td (Prerequisites) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 723 Td () Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 716 Td (Install Node.js/npm compatible with the repository and use a terminal in apps/web. The exact) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 701 Td (Node version is not pinned in the inspected package manifest.) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 686 Td () Tj ET
+0.16 0.22 0.34 rg
+BT /F2 13 Tf 48 679 Td (Installation) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 655 Td () Tj ET
+0.25 0.29 0.36 rg
+BT /F1 8 Tf 48 648 Td (cd apps/web) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 8 Tf 48 633 Td (npm install) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 618 Td () Tj ET
+0.16 0.22 0.34 rg
+BT /F2 13 Tf 48 611 Td (Environment setup) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 587 Td () Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 580 Td (Copy .env.example to .env.local and provide a generated 32-byte base64 value for) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 565 Td (WORKSPHERE_SESSION_SECRET. WORKSPHERE_ENABLE_DEMO_AUTH should remain false unless explicitly) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 550 Td (testing the development-only demo login in a non-production environment.) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 535 Td () Tj ET
+0.16 0.22 0.34 rg
+BT /F2 13 Tf 48 528 Td (Development server) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 504 Td () Tj ET
+0.25 0.29 0.36 rg
+BT /F1 8 Tf 48 497 Td (npm run dev) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 482 Td () Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 475 Td (Open http://localhost:3000. The README documents this local URL; no deployed URL was) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 460 Td (verified.) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 445 Td () Tj ET
+0.16 0.22 0.34 rg
+BT /F2 13 Tf 48 438 Td (Testing and production build) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 414 Td () Tj ET
+0.25 0.29 0.36 rg
+BT /F1 8 Tf 48 407 Td (npm run lint) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 8 Tf 48 392 Td (npx tsc --noEmit) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 8 Tf 48 377 Td (npm run test) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 8 Tf 48 362 Td (npm run build) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 347 Td () Tj ET
+0.45 0.48 0.55 rg
+BT /F1 8 Tf 48 30 Td (WorkSphere - Assessment 01 | Page 17 of 20) Tj ET
+endstream
+endobj
+38 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 37 0 R >>
+endobj
+39 0 obj
+<< /Length 1772 >>
+stream
+q
+0.16 0.22 0.34 rg
+30 806 535 3 re
+f
+Q
+0.16 0.22 0.34 rg
+BT /F2 18 Tf 48 778 Td (13. Automated testing approach) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 754 Td () Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 747 Td (The repository uses Vitest with a jsdom environment, Testing Library setup, and) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 732 Td (@testing-library/jest-dom. Current tests cover:) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 717 Td () Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 710 Td (  - src/features/admin/admin-pages.test.tsx: admin organizations and user directory rendering, filtering, and empty state.) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 695 Td (  - src/features/auth/login-schema.test.ts: login role schema behavior.) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 680 Td (  - src/features/dashboard/dashboard-overview.test.tsx: role-specific dashboard content and demo-data disclosure.) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 665 Td (  - src/features/projects/project-form.test.tsx: project form behavior and validation.) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 650 Td (  - src/features/workspace/workspace-pages.test.tsx: owner/manager/member shared workspace page rendering, filtering, and empty state.) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 635 Td (  - src/lib/navigation.test.ts: configured destinations for all roles.) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 620 Td (  - src/lib/permissions/role-check.test.ts: role authorization utility behavior.) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 605 Td () Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 598 Td (The current run completed 37 tests across 7 test files.) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 583 Td () Tj ET
+0.45 0.48 0.55 rg
+BT /F1 8 Tf 48 30 Td (WorkSphere - Assessment 01 | Page 18 of 20) Tj ET
+endstream
+endobj
+40 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 39 0 R >>
+endobj
+41 0 obj
+<< /Length 1656 >>
+stream
+q
+0.16 0.22 0.34 rg
+30 806 535 3 re
+f
+Q
+0.16 0.22 0.34 rg
+BT /F2 18 Tf 48 778 Td (14. Design decisions and known limitations) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 754 Td () Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 747 Td (The implementation favors route-level role layouts and a shared workspace shell so) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 732 Td (authorization and navigation conventions are centralized. Feature modules hold page-specific) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 717 Td (behavior, while generic workspace directory views reduce repeated presentation code.) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 702 Td () Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 695 Td (Known limitations:) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 680 Td () Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 673 Td (  - Data is static synthetic demonstration data.) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 658 Td (  - No persistent database or backend API is verified.) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 643 Td (  - The role selector is development-only demonstration authentication, not production identity management.) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 628 Td (  - No deployment or live URL was verified.) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 613 Td (  - No genuine browser screenshots were available for this submission package.) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 598 Td (  - Automated tests validate components and utilities but do not prove every browser viewport or authenticated manual path.) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 583 Td () Tj ET
+0.45 0.48 0.55 rg
+BT /F1 8 Tf 48 30 Td (WorkSphere - Assessment 01 | Page 19 of 20) Tj ET
+endstream
+endobj
+42 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 41 0 R >>
+endobj
+43 0 obj
+<< /Length 1158 >>
+stream
+q
+0.16 0.22 0.34 rg
+30 806 535 3 re
+f
+Q
+0.16 0.22 0.34 rg
+BT /F2 18 Tf 48 778 Td (15. Repository and commit information) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 754 Td () Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 747 Td (Repository: https://github.com/VikashITB/WorkSphere) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 732 Td (Verified local commit: 72611c95f840ab0b7ed0756e4d1e1a7ef65716eb) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 717 Td (Commit subject: Fix role-based workspace navigation routes) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 702 Td (Commit author: Vikash Gupta) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 687 Td (Commit date recorded locally: 30 November 2026, 00:20:37 +0530) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 5 Tf 48 672 Td () Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 665 Td (The commit hash and subject are local Git evidence. A remote branch, pull request,) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 650 Td (deployment, or GitHub page contents were not independently fetched during document) Tj ET
+0.25 0.29 0.36 rg
+BT /F1 9.5 Tf 48 635 Td (generation.) Tj ET
+0.45 0.48 0.55 rg
+BT /F1 8 Tf 48 30 Td (WorkSphere - Assessment 01 | Page 20 of 20) Tj ET
+endstream
+endobj
+44 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 43 0 R >>
+endobj
+xref
+0 45
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000248 00000 n 
+0000000318 00000 n 
+0000000393 00000 n 
+0000000796 00000 n 
+0000000932 00000 n 
+0000003401 00000 n 
+0000003537 00000 n 
+0000003828 00000 n 
+0000003965 00000 n 
+0000004804 00000 n 
+0000004942 00000 n 
+0000006474 00000 n 
+0000006612 00000 n 
+0000007998 00000 n 
+0000008136 00000 n 
+0000010048 00000 n 
+0000010186 00000 n 
+0000011805 00000 n 
+0000011943 00000 n 
+0000014725 00000 n 
+0000014863 00000 n 
+0000016163 00000 n 
+0000016301 00000 n 
+0000018265 00000 n 
+0000018403 00000 n 
+0000020772 00000 n 
+0000020910 00000 n 
+0000022597 00000 n 
+0000022735 00000 n 
+0000023933 00000 n 
+0000024071 00000 n 
+0000025186 00000 n 
+0000025324 00000 n 
+0000026969 00000 n 
+0000027107 00000 n 
+0000029556 00000 n 
+0000029694 00000 n 
+0000031519 00000 n 
+0000031657 00000 n 
+0000033366 00000 n 
+0000033504 00000 n 
+0000034715 00000 n 
+trailer
+<< /Size 45 /Root 1 0 R >>
+startxref
+34853
+%%EOF

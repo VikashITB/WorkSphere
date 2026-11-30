@@ -14,7 +14,12 @@ import {
   type ProjectFormValues,
 } from "./project-schema";
 
-export function ProjectForm() {
+interface ProjectFormProps {
+  onSuccess?: (values: ProjectFormValues) => void;
+  onCancel?: () => void;
+}
+
+export function ProjectForm({ onSuccess, onCancel }: ProjectFormProps) {
   const [submitted, setSubmitted] = useState(false);
 
   const {
@@ -34,6 +39,8 @@ export function ProjectForm() {
   function onSubmit(values: ProjectFormValues) {
     console.log("Validated project:", values);
     setSubmitted(true);
+    onSuccess?.(values);
+    reset({ name: "", description: "", priority: "medium" });
   }
 
   function handleReset() {
@@ -45,7 +52,7 @@ export function ProjectForm() {
     <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
 
       <div className="mb-7">
-        <h2 className="text-lg font-bold text-slate-900">
+        <h2 id="create-project-title" className="text-lg font-bold text-slate-900">
           Create a new project
         </h2>
         <p className="mt-1 text-sm text-slate-500">
@@ -135,8 +142,18 @@ export function ProjectForm() {
             {isSubmitting ? (
               <Loader2 size={17} className="animate-spin" />
             ) : null}
-            Validate project
+            Create project
           </button>
+
+          {onCancel && (
+            <button
+              type="button"
+              onClick={onCancel}
+              className="rounded-xl border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-600 hover:bg-slate-50"
+            >
+              Cancel
+            </button>
+          )}
 
           <button
             type="button"
@@ -144,7 +161,7 @@ export function ProjectForm() {
             className="flex items-center gap-2 rounded-xl border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-600 hover:bg-slate-50"
           >
             <RotateCcw size={16} />
-            Reset
+            Reset form
           </button>
         </div>
       </form>

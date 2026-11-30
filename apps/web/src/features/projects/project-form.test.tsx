@@ -16,7 +16,7 @@ describe("ProjectForm", () => {
     render(<ProjectForm />);
 
     fireEvent.click(
-      screen.getByRole("button", { name: /validate project/i })
+      screen.getByRole("button", { name: /create project/i })
     );
 
     expect(
@@ -34,7 +34,7 @@ describe("ProjectForm", () => {
     });
 
     fireEvent.click(
-      screen.getByRole("button", { name: /validate project/i })
+      screen.getByRole("button", { name: /create project/i })
     );
 
     expect(
@@ -56,7 +56,7 @@ describe("ProjectForm", () => {
     });
 
     fireEvent.click(
-      screen.getByRole("button", { name: /validate project/i })
+      screen.getByRole("button", { name: /create project/i })
     );
 
     expect(
@@ -81,7 +81,7 @@ describe("ProjectForm", () => {
       });
 
       fireEvent.click(
-        screen.getByRole("button", { name: /validate project/i })
+        screen.getByRole("button", { name: /create project/i })
       );
 
       expect(
@@ -103,7 +103,7 @@ describe("ProjectForm", () => {
       target: { value: "WorkSphere Project" },
     });
 
-    fireEvent.click(screen.getByRole("button", { name: /reset/i }));
+    fireEvent.click(screen.getByRole("button", { name: /reset form/i }));
 
     expect(nameInput).toHaveValue("");
   });

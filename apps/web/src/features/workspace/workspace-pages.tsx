@@ -1,7 +1,9 @@
 "use client";
 
-import { Search, Users, FolderKanban, CheckSquare, Bell, Settings, Flag } from "lucide-react";
-import { useMemo, useState } from "react";
+import { Search, Users, FolderKanban, CheckSquare, Bell, Settings, Flag, X, Plus, Trash2 } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { ProjectForm } from "@/features/projects/project-form";
+import type { ProjectFormValues } from "@/features/projects/project-schema";
 
 type PageKind = "projects" | "teams" | "members" | "tasks" | "milestones" | "team" | "notifications" | "settings";
 
@@ -56,14 +58,48 @@ export function WorkspacePage({ kind }: { kind: PageKind }) {
   const meta = pageMeta[kind];
   const Icon = meta.icon;
   const [query, setQuery] = useState("");
+  const [projectRecords, setProjectRecords] = useState(records.projects);
+  const [projectFormOpen, setProjectFormOpen] = useState(false);
+  const [projectToDelete, setProjectToDelete] = useState<Record<string, string> | null>(null);
+  const [deletionMessage, setDeletionMessage] = useState("");
+  const createButtonRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const deleteButtonRef = useRef<HTMLButtonElement>(null);
   const filtered = useMemo(() => {
-    const items = kind === "settings" ? [] : records[kind];
+    const items = kind === "settings" ? [] : kind === "projects" ? projectRecords : records[kind];
     return items.filter((item) => Object.values(item).join(" ").toLowerCase().includes(query.toLowerCase()));
-  }, [kind, query]);
+  }, [kind, query, projectRecords]);
+
+  useEffect(() => {
+    if (!projectFormOpen && !projectToDelete) return;
+    dialogRef.current?.focus();
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setProjectFormOpen(false);
+        setProjectToDelete(null);
+      }
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [projectFormOpen, projectToDelete]);
+
+  function addProject(values: ProjectFormValues) {
+    setProjectRecords((current) => [{ name: values.name.trim(), detail: values.description.trim() || "No description provided", status: "Draft", owner: "You" }, ...current]);
+  }
+
+  function confirmDeleteProject() {
+    if (!projectToDelete) return;
+    setProjectRecords((current) => current.filter((project) => project !== projectToDelete));
+    setDeletionMessage(`${projectToDelete.name} was deleted from this local demonstration list.`);
+    setProjectToDelete(null);
+  }
 
   return <div className="space-y-8">
     <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end"><div><p className="text-xs font-semibold uppercase tracking-widest text-indigo-600">{meta.eyebrow}</p><h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">{meta.title}</h1><p className="mt-2 text-sm text-slate-500">{meta.description}</p></div><span className="w-fit rounded-full border border-amber-200 bg-amber-50 px-3 py-1.5 text-[11px] font-medium text-amber-700">Sample demonstration data</span></div>
-    {kind === "settings" ? <SettingsCard /> : <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"><div className="flex flex-col gap-3 border-b border-slate-100 p-5 sm:flex-row sm:items-center sm:justify-between"><div><h2 className="text-base font-bold text-slate-900">{meta.title} directory</h2><p className="mt-1 text-xs text-slate-500">{filtered.length} demonstration records</p></div><label className="relative block w-full sm:max-w-sm"><span className="sr-only">Search {meta.title}</span><Search size={17} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={`Search ${meta.title.toLowerCase()}`} className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-3 text-sm outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100" /></label></div><div className="divide-y divide-slate-100">{filtered.map((item) => <article key={`${item.name}-${item.detail}`} className="flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between"><div className="flex items-start gap-3"><div className="rounded-xl bg-indigo-50 p-2.5 text-indigo-600"><Icon size={18} /></div><div><h3 className="text-sm font-semibold text-slate-800">{item.name}</h3><p className="mt-1 text-xs text-slate-500">{item.detail}</p></div></div><div className="flex flex-wrap gap-2 text-xs text-slate-500 sm:text-right"><span className="rounded-full bg-slate-100 px-2.5 py-1">{item.status}</span>{item.owner && <span className="px-1 py-1">{item.owner}</span>}{item.organization && <span className="px-1 py-1">{item.organization}</span>}</div></article>)}{filtered.length === 0 && <p className="p-10 text-center text-sm text-slate-500">No {meta.title.toLowerCase()} match your search.</p>}</div></section>}
+    {deletionMessage && kind === "projects" && <p role="status" className="rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm font-medium text-green-800">{deletionMessage}</p>}
+    {kind === "settings" ? <SettingsCard /> : <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"><div className="flex flex-col gap-3 border-b border-slate-100 p-5 sm:flex-row sm:items-center sm:justify-between"><div><h2 className="text-base font-bold text-slate-900">{meta.title} directory</h2><p className="mt-1 text-xs text-slate-500">{filtered.length} demonstration records</p></div><div className="flex flex-col gap-3 sm:flex-row"><label className="relative block w-full sm:w-64"><span className="sr-only">Search {meta.title}</span><Search size={17} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={`Search ${meta.title.toLowerCase()}`} className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-3 text-sm outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100" /></label>{kind === "projects" && <button ref={createButtonRef} type="button" onClick={() => setProjectFormOpen(true)} className="flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700"><Plus size={17} />Create Project</button>}</div></div><div className="divide-y divide-slate-100">{filtered.map((item) => <article key={`${item.name}-${item.detail}`} className="flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between"><div className="flex items-start gap-3"><div className="rounded-xl bg-indigo-50 p-2.5 text-indigo-600"><Icon size={18} /></div><div><h3 className="text-sm font-semibold text-slate-800">{item.name}</h3><p className="mt-1 text-xs text-slate-500">{item.detail}</p></div></div><div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 sm:text-right"><span className="rounded-full bg-slate-100 px-2.5 py-1">{item.status}</span>{item.owner && <span className="px-1 py-1">{item.owner}</span>}{item.organization && <span className="px-1 py-1">{item.organization}</span>}{kind === "projects" && <button ref={item === projectRecords[0] ? deleteButtonRef : undefined} type="button" aria-label={`Delete ${item.name}`} onClick={() => setProjectToDelete(item)} className="inline-flex items-center gap-1 rounded-lg border border-red-200 px-2.5 py-1.5 font-semibold text-red-600 hover:bg-red-50"><Trash2 size={14} />Delete</button>}</div></article>)}{filtered.length === 0 && <p className="p-10 text-center text-sm text-slate-500">{kind === "projects" && projectRecords.length === 0 && !query ? "No projects have been created yet." : `No ${meta.title.toLowerCase()} match your search.`}</p>}</div></section>}
+    {kind === "projects" && projectFormOpen && <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/40 p-4" onMouseDown={(event) => { if (event.target === event.currentTarget) setProjectFormOpen(false); }}><div ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="create-project-title" className="max-h-[90vh] w-full max-w-2xl overflow-y-auto outline-none"><div className="relative"><button type="button" aria-label="Close create project dialog" onClick={() => { setProjectFormOpen(false); createButtonRef.current?.focus(); }} className="absolute right-5 top-5 z-10 rounded-lg p-2 text-slate-500 hover:bg-slate-100"><X size={18} /></button><ProjectForm onSuccess={addProject} onCancel={() => { setProjectFormOpen(false); createButtonRef.current?.focus(); }} /></div></div></div>}
+    {kind === "projects" && projectToDelete && <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/40 p-4" onMouseDown={(event) => { if (event.target === event.currentTarget) setProjectToDelete(null); }}><div ref={dialogRef} tabIndex={-1} role="alertdialog" aria-modal="true" aria-labelledby="delete-project-title" aria-describedby="delete-project-description" className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-xl outline-none"><h2 id="delete-project-title" className="text-lg font-bold text-slate-900">Delete project?</h2><p id="delete-project-description" className="mt-2 text-sm text-slate-600">Are you sure you want to delete <strong>{projectToDelete.name}</strong>? This removes it from the local demonstration list.</p><div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end"><button type="button" onClick={() => { setProjectToDelete(null); deleteButtonRef.current?.focus(); }} className="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-50">Cancel</button><button type="button" onClick={confirmDeleteProject} className="rounded-xl bg-red-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-red-700">Delete</button></div></div></div>}
   </div>;
 }
 
