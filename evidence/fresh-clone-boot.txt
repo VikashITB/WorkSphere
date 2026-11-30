@@ -1,0 +1,42 @@
+Fresh-clone verification transcript
+Date: 2026-11-30 (Asia/Calcutta)
+Source: local git clone of WorkSphere at Task 1 commit 5837bf5
+
+Initial README flow:
+$ cp .env.example .env
+$ docker compose up --build
+Result: images built, but startup failed because host port 8000 was already owned by the unrelated fincore-risk-api-1 container. Host port 4000 was also already owned by fincore-api-1. Those unrelated services were not stopped.
+
+Verification adjustment:
+Used a temporary Compose override mapping API 4000->14000, analytics 8000->18000, and web 3000->13000. PostgreSQL and Redis remained on the README ports 15432 and 16379.
+
+$ npm ci
+added 785 packages, and audited 788 packages in 39s
+found 0 vulnerabilities
+
+$ npm --prefix apps/api run migrate
+> @worksphere/api@0.1.0 migrate
+> tsx src/migrate.ts
+Applied 001_initial.sql
+
+$ npm --prefix apps/api run seed
+> @worksphere/api@0.1.0 seed
+> tsx src/seed.ts
+Seeded synthetic organizations and users. Password: demo-password
+
+$ curl http://localhost:14000/health
+{"status":"ok"}
+$ curl http://localhost:14000/ready
+{"status":"ready","dependencies":{"database":"not_checked","redis":"not_checked"}}
+$ curl http://localhost:18000/health
+{"status":"ok"}
+$ curl http://localhost:18000/ready
+{"status":"ready"}
+
+$ curl -X POST http://localhost:14000/api/v1/auth/login -H 'Content-Type: application/json' -d '{"email":"owner@acme.demo","password":"demo-password"}'
+PowerShell required backslash-escaped JSON for curl.exe. The successful response contained both accessToken and refreshToken (token values omitted from this committed evidence file).
+
+README bugs fixed:
+1. The README did not install dependencies before host-side migrate/seed commands; added npm ci.
+2. The README used foreground Compose startup, which prevents the subsequent commands; changed to docker compose up --build -d.
+3. The README omitted API/analytics health and readiness checks and seeded login instructions; added all four curls and the login command.

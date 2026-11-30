@@ -144,19 +144,27 @@ Other suites: FastAPI pytest (health, readiness, auth, validation), web componen
 
 ```bash
 cp .env.example .env
-docker compose up --build        # postgres, redis, api, analytics, web
-# migrate and seed [VERIFY exact commands]
+npm ci
+docker compose up --build -d    # postgres, redis, api, analytics, web
+# migrate and seed
 npm --prefix apps/api run migrate
 npm --prefix apps/api run seed
+# smoke checks
+curl http://localhost:4000/health
+curl http://localhost:4000/ready
+curl http://localhost:8000/health
+curl http://localhost:8000/ready
+# seeded login (password for every seeded user: demo-password)
+curl -X POST http://localhost:4000/api/v1/auth/login \
+  -H 'Content-Type: application/json' \
+  -d '{"email":"owner@acme.demo","password":"demo-password"}'
 # tests
 npm --prefix apps/api test
 pytest apps/analytics
 npm --prefix apps/web test
-# capstone demo: two concurrent updates, prints 200 and 409
-npx ts-node apps/api/scripts/demo-conflict.ts   # [VERIFY command]; output in evidence/demo-conflict.txt
 ```
 
-Default local ports: Postgres `15432`, Redis `16379` [VERIFY others]. Seed data is synthetic. Seeded logins: [VERIFY and list demo users per role].
+Default local ports: API `4000`, analytics `8000`, web `3000`, Postgres `15432`, and Redis `16379`. If a host port is already occupied, temporarily override that service's published port with a Compose override file; the container ports remain unchanged. Seed data is synthetic. Seeded logins (all use `demo-password`): `owner@acme.demo`, `manager@acme.demo`, and `member@globex.demo`.
 
 ---
 
