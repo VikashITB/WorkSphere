@@ -1,0 +1,47 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: worksphere
+      POSTGRES_USER: worksphere
+      POSTGRES_PASSWORD: worksphere
+    ports: ["5432:5432"]
+    volumes: ["worksphere-postgres:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U worksphere -d worksphere"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  api:
+    build: ./apps/api
+    environment:
+      NODE_ENV: development
+      API_PORT: 4000
+      DATABASE_URL: postgres://worksphere:worksphere@postgres:5432/worksphere
+      REDIS_URL: redis://redis:6379
+      JWT_ACCESS_SECRET: replace-with-a-local-development-secret
+    ports: ["4000:4000"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+  analytics:
+    build: ./apps/analytics
+    environment:
+      SERVICE_KEY: replace-with-a-local-service-key
+    ports: ["8000:8000"]
+  web:
+    build: ./apps/web
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:4000/api/v1
+    ports: ["3000:3000"]
+    depends_on: [api]
+volumes:
+  worksphere-postgres:

@@ -1,29 +1,36 @@
 # WorkSphere
 
-**Multi-Tenant Project Management & Workflow Automation Platform**
+WorkSphere is a time-boxed, honest vertical slice of a multi-tenant project-management platform. It contains a Next.js web client, an Express API, and a FastAPI analytics service.
 
-WorkSphere is a SaaS project management platform developed through 15 sequential technical assessment milestones.
+## Status matrix
 
-## Current Milestone
+| Area | Status | Notes |
+| --- | --- | --- |
+| Existing role dashboards and project demo | done | Next.js App Router slice with protected layouts |
+| Project creation and deletion demo | done | Local frontend state only; no persistence |
+| Monorepo service scaffold | done | `apps/web`, `apps/api`, `apps/analytics` |
+| Docker Compose and environment template | partial | Definitions are present; run locally to verify images |
+| PostgreSQL migrations and repositories | partial | Schema work remains |
+| Express API and consistent errors | partial | Health and starter project routes exist |
+| Authentication, RBAC, optimistic locking, jobs | not done | Planned subsequent phases |
+| FastAPI analytics | partial | Health/readiness and starter endpoints exist |
+| CI, OpenAPI, and evidence | partial | Documentation started; expand with implemented behavior |
+| Production deployment and external integrations | not done | Explicitly out of scope |
 
-Assessment 01 — Frontend Architecture.
+## Repository layout
 
-## Web Application
+```text
+apps/web/       Next.js App Router client
+apps/api/       Express + TypeScript API
+apps/analytics/ FastAPI analytics service
+docs/           architecture, decisions, incidents
+evidence/       reproducible demo and test output
+```
 
-The Next.js frontend is located in `apps/web`.
+## Quick start
 
-See [Web Application Documentation](apps/web/README.md) for installation, setup, environment configuration, routes, testing and known limitations.
-
-## Technology
-
-- Next.js
-- React
-- TypeScript
-- Tailwind CSS
-- React Hook Form
-- Zod
-- Vitest
+Copy `.env.example` to `.env`, provide local values, then run `docker compose up --build`. The existing web-only workflow remains documented in [apps/web/README.md](apps/web/README.md).
 
 ## Security
 
-Use synthetic data and sandbox integrations. Never commit `.env.local`, credentials, tokens or sensitive personal information.
+Use synthetic seed data only. Never commit `.env`, `.env.local`, credentials, tokens, or personal data. Stubbed integrations must remain explicitly labeled.
