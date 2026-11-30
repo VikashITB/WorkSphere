@@ -10,11 +10,11 @@ WorkSphere is a time-boxed, honest vertical slice of a multi-tenant project-mana
 | Project creation and deletion demo | done | Local frontend state only; no persistence |
 | Monorepo service scaffold | done | `apps/web`, `apps/api`, `apps/analytics` |
 | Docker Compose and environment template | partial | Definitions are present; run locally to verify images |
-| PostgreSQL migrations and repositories | partial | Schema work remains |
-| Express API and consistent errors | partial | Health and starter project routes exist |
-| Authentication, RBAC, optimistic locking, jobs | not done | Planned subsequent phases |
+| PostgreSQL migrations and repositories | partial | Initial tenant schema and migration runner exist; repository coverage remains |
+| Express API and consistent errors | partial | Auth, projects, tasks, health, and structured errors exist; full route coverage remains |
+| Authentication, RBAC, optimistic locking, jobs | partial | Core foundations exist; full RBAC/concurrency/requeue tests remain |
 | FastAPI analytics | partial | Health/readiness and starter endpoints exist |
-| CI, OpenAPI, and evidence | partial | Documentation started; expand with implemented behavior |
+| CI, OpenAPI, and evidence | partial | GitHub Actions scaffold exists; OpenAPI/evidence expansion remains |
 | Production deployment and external integrations | not done | Explicitly out of scope |
 
 ## Repository layout
