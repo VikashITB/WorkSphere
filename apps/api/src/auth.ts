@@ -66,7 +66,9 @@ export const authenticate: RequestHandler = (request, response, next) => {
   const value = request.header("authorization");
   if (!value?.startsWith("Bearer ")) return response.status(401).json({ error: { code: "UNAUTHENTICATED", message: "Authentication is required.", requestId: response.locals.requestId } });
   try {
-    response.locals.user = jwt.verify(value.slice(7), accessSecret);
+    const decoded = jwt.verify(value.slice(7), accessSecret);
+    if (typeof decoded === "string" || !decoded.sub) return response.status(401).json({ error: { code: "INVALID_ACCESS_TOKEN", message: "Access token is invalid or expired.", requestId: response.locals.requestId } });
+    response.locals.user = { ...decoded, id: decoded.sub };
     next();
   } catch {
     return response.status(401).json({ error: { code: "INVALID_ACCESS_TOKEN", message: "Access token is invalid or expired.", requestId: response.locals.requestId } });

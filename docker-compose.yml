@@ -5,7 +5,7 @@ services:
       POSTGRES_DB: worksphere
       POSTGRES_USER: worksphere
       POSTGRES_PASSWORD: worksphere
-    ports: ["5432:5432"]
+    ports: ["${POSTGRES_PORT:-15432}:5432"]
     volumes: ["worksphere-postgres:/var/lib/postgresql/data"]
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U worksphere -d worksphere"]
@@ -14,7 +14,7 @@ services:
       retries: 10
   redis:
     image: redis:7-alpine
-    ports: ["6379:6379"]
+    ports: ["${REDIS_PORT:-16379}:6379"]
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 5s

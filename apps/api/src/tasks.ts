@@ -36,6 +36,7 @@ taskRouter.patch("/:id", async (request, response, next) => {
     if (update.rowCount !== 1) {
       const current = await client.query("SELECT * FROM tasks WHERE id = $1 AND org_id = $2", [request.params.id, user.orgId]);
       await client.query("ROLLBACK");
+      if (current.rowCount === 0) return response.status(404).json({ error: { code: "TASK_NOT_FOUND", message: "Task not found.", requestId: response.locals.requestId } });
       return response.status(409).json({ error: { code: "TASK_VERSION_CONFLICT", message: "The task changed since it was loaded.", requestId: response.locals.requestId }, current: current.rows[0] ?? null });
     }
     const task = update.rows[0];

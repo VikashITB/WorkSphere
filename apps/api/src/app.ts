@@ -3,6 +3,7 @@ import pino from "pino";
 import { authRouter } from "./auth.js";
 import { projectRouter } from "./projects.js";
 import { taskRouter } from "./tasks.js";
+import { auditLogRouter } from "./audit-logs.js";
 
 const logger = pino({ base: undefined });
 const requestId: RequestHandler = (request, response, next) => {
@@ -26,4 +27,5 @@ app.get("/ready", (_request, response) => response.json({ status: "ready", depen
 app.use("/api/v1/auth", authRouter);
 app.use("/api/v1/tasks", taskRouter);
 app.use("/api/v1/projects", projectRouter);
+app.use("/api/v1/audit-logs", auditLogRouter);
 app.use(errorHandler);
