@@ -2,6 +2,8 @@ import crypto from "node:crypto";
 import express, { type ErrorRequestHandler, type RequestHandler } from "express";
 import pino from "pino";
 import { z } from "zod";
+import { authRouter } from "./auth.js";
+import { taskRouter } from "./tasks.js";
 
 const logger = pino({ base: undefined });
 const requestId: RequestHandler = (request, response, next) => {
@@ -22,6 +24,8 @@ app.use(express.json());
 app.use(requestId);
 app.get("/health", (_request, response) => response.json({ status: "ok" }));
 app.get("/ready", (_request, response) => response.json({ status: "ready", dependencies: { database: "not_checked", redis: "not_checked" } }));
+app.use("/api/v1/auth", authRouter);
+app.use("/api/v1/tasks", taskRouter);
 app.get("/api/v1/projects", (_request, response) => response.json({ data: [], meta: { mocked: true } }));
 app.post("/api/v1/projects", (request, response) => {
   const result = z.object({ name: z.string().trim().min(3).max(80), description: z.string().trim().max(300).default("") }).safeParse(request.body);
