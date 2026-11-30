@@ -4,7 +4,7 @@ import request from "supertest";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "@jest/globals";
 import { app } from "../src/app.js";
 import { pool } from "../src/db.js";
-import { processNotification, notificationWorker } from "../src/worker.js";
+import { createNotification, notificationQueue, processNotification, notificationWorker } from "../src/worker.js";
 
 type Fixture = { orgA: string; orgB: string; ownerId: string; memberId: string; projectA: string; taskA: string; taskB: string };
 let fixture: Fixture;
@@ -34,6 +34,15 @@ async function login(email: string): Promise<{ accessToken: string; refreshToken
   return response.body;
 }
 
+async function waitForNotification(id: string): Promise<void> {
+  for (let attempt = 0; attempt < 30; attempt += 1) {
+    const row = await pool.query("SELECT status FROM notifications WHERE id = $1", [id]);
+    if (row.rows[0]?.status === "sent") return;
+    await new Promise((resolve) => setTimeout(resolve, 100));
+  }
+  throw new Error(`Notification ${id} was not processed`);
+}
+
 beforeAll(async () => { expect(await redis.ping()).toBe("PONG"); await resetFixture(); });
 beforeEach(async () => { await resetFixture(); });
 afterAll(async () => { await notificationWorker.close(); await redis.quit(); await pool.end(); });
@@ -46,20 +55,24 @@ describe("real Postgres and Redis integration behavior", () => {
       request(app).patch(`/api/v1/tasks/${fixture.taskA}`).set("Authorization", `Bearer ${accessToken}`).send({ title: "Update two", expectedVersion: 1 }),
     ]);
     expect(responses.map((response) => response.status).sort()).toEqual([200, 409]);
+    const conflict = responses.find((response) => response.status === 409);
+    expect(conflict?.body.current.title).toMatch(/^Update (one|two)$/);
     const row = await pool.query("SELECT version FROM tasks WHERE id = $1", [fixture.taskA]);
     expect(row.rows[0].version).toBe(2);
+    const events = await pool.query("SELECT count(*)::int AS count FROM task_events WHERE task_id = $1", [fixture.taskA]);
+    expect(events.rows[0].count).toBe(1);
   });
 
   it("rolls back the task update when the database fails before task_events insert", async () => {
     const { accessToken } = await login("owner@integration.test");
-    await pool.query("CREATE OR REPLACE FUNCTION worksphere_fail_after_task_update() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN RAISE EXCEPTION 'forced failure after task update'; END; $$");
-    await pool.query("CREATE TRIGGER worksphere_fail_after_task_update_trigger AFTER UPDATE ON tasks FOR EACH ROW EXECUTE FUNCTION worksphere_fail_after_task_update()");
+    await pool.query("CREATE OR REPLACE FUNCTION worksphere_fail_task_event_insert() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN RAISE EXCEPTION 'forced failure before task event insert'; RETURN NEW; END; $$");
+    await pool.query("CREATE TRIGGER worksphere_fail_task_event_insert_trigger BEFORE INSERT ON task_events FOR EACH ROW EXECUTE FUNCTION worksphere_fail_task_event_insert()");
     try {
       const response = await request(app).patch(`/api/v1/tasks/${fixture.taskA}`).set("Authorization", `Bearer ${accessToken}`).send({ title: "Must roll back", expectedVersion: 1 });
       expect(response.status).toBe(500);
     } finally {
-      await pool.query("DROP TRIGGER worksphere_fail_after_task_update_trigger ON tasks");
-      await pool.query("DROP FUNCTION worksphere_fail_after_task_update()");
+      await pool.query("DROP TRIGGER worksphere_fail_task_event_insert_trigger ON task_events");
+      await pool.query("DROP FUNCTION worksphere_fail_task_event_insert()");
     }
     const row = await pool.query("SELECT title, version FROM tasks WHERE id = $1", [fixture.taskA]);
     const events = await pool.query("SELECT count(*)::int AS count FROM task_events WHERE task_id = $1", [fixture.taskA]);
@@ -69,10 +82,20 @@ describe("real Postgres and Redis integration behavior", () => {
 
   it("marks a notification sent exactly once when processing the same notification twice", async () => {
     const event = await pool.query("INSERT INTO task_events (org_id, task_id, task_version, actor_id, diff) VALUES ($1, $2, 2, $3, '{}') RETURNING id", [fixture.orgA, fixture.taskA, fixture.ownerId]);
-    const notification = await pool.query("INSERT INTO notifications (org_id, event_id, recipient_id) VALUES ($1, $2, $3) RETURNING id", [fixture.orgA, event.rows[0].id, fixture.ownerId]);
-    expect(await processNotification(notification.rows[0].id)).toEqual({ delivered: true });
-    expect(await processNotification(notification.rows[0].id)).toEqual({ skipped: true });
-    const row = await pool.query("SELECT status, sent_at FROM notifications WHERE id = $1", [notification.rows[0].id]);
+    const client = await pool.connect();
+    const notificationId = await createNotification(client, fixture.orgA, event.rows[0].id, fixture.ownerId);
+    const duplicateNotificationId = await createNotification(client, fixture.orgA, event.rows[0].id, fixture.ownerId);
+    client.release();
+    expect(notificationId).toBeDefined();
+    expect(duplicateNotificationId).toBeUndefined();
+    const jobId = `${event.rows[0].id}-${fixture.ownerId}`;
+    await notificationQueue.add("deliver", { notificationId }, { jobId, attempts: 3 });
+    await notificationQueue.add("deliver", { notificationId }, { jobId, attempts: 3 });
+    await waitForNotification(notificationId!);
+    expect(await processNotification(notificationId!)).toEqual({ skipped: true });
+    expect(await notificationQueue.getJob(jobId)).not.toBeNull();
+    const row = await pool.query("SELECT count(*)::int AS count, max(status) AS status, max(sent_at) AS sent_at FROM notifications WHERE event_id = $1", [event.rows[0].id]);
+    expect(row.rows[0].count).toBe(1);
     expect(row.rows[0].status).toBe("sent");
     expect(row.rows[0].sent_at).not.toBeNull();
   });

@@ -1,8 +1,16 @@
 import { Worker } from "bullmq";
 import { Redis } from "ioredis";
+import { Queue } from "bullmq";
+import type { PoolClient } from "pg";
 import { pool } from "./db.js";
 
 const connection = new Redis(process.env.REDIS_URL ?? "redis://localhost:6379", { maxRetriesPerRequest: null });
+export const notificationQueue = new Queue("notifications", { connection });
+
+export async function createNotification(client: PoolClient, orgId: string, eventId: string, recipientId: string): Promise<string | undefined> {
+  const result = await client.query("INSERT INTO notifications (org_id, event_id, recipient_id) VALUES ($1, $2, $3) ON CONFLICT (event_id, recipient_id) DO NOTHING RETURNING id", [orgId, eventId, recipientId]);
+  return result.rows[0]?.id as string | undefined;
+}
 
 export async function processNotification(notificationId: string): Promise<{ delivered: boolean } | { skipped: boolean }> {
   const result = await pool.query("UPDATE notifications SET status = 'sent', sent_at = now() WHERE id = $1 AND status = 'pending' RETURNING id", [notificationId]);

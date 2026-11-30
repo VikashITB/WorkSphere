@@ -5,7 +5,7 @@ import { projectRouter } from "./projects.js";
 import { taskRouter } from "./tasks.js";
 import { auditLogRouter } from "./audit-logs.js";
 
-const logger = pino({ base: undefined });
+const logger = pino({ base: undefined, level: process.env.NODE_ENV === "test" ? "silent" : "info" });
 const requestId: RequestHandler = (request, response, next) => {
   const id = request.header("x-request-id") ?? crypto.randomUUID();
   response.setHeader("x-request-id", id);

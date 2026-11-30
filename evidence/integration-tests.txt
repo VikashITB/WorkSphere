@@ -1,0 +1,19 @@
+Command:
+npx.cmd cross-env DATABASE_URL=postgres://worksphere:worksphere@localhost:15432/worksphere REDIS_URL=redis://localhost:16379 npm.cmd run test:integration --workspace apps/api
+
+> @worksphere/api@0.1.0 test:integration
+> cross-env NODE_ENV=test JWT_ACCESS_SECRET=integration-test-secret node --experimental-vm-modules ../../node_modules/jest/bin/jest.js --runInBand --detectOpenHandles
+
+(node:38176) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+PASS test/integration.test.ts
+  real Postgres and Redis integration behavior
+    √ concurrent PATCH requests with the same expectedVersion return exactly one 200 and one 409 (413 ms)
+    √ rolls back the task update when the database fails before task_events insert (289 ms)
+    √ marks a notification sent exactly once when processing the same notification twice (365 ms)
+    √ records task event versions 2 through N+1 without gaps (349 ms)
+    √ enforces tenant isolation, owner-only access, and refresh-family revocation on replay (404 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       5 passed, 5 total
+Time:        3.666 s, estimated 7 s
+Ran all test suites.

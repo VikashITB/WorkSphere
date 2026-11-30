@@ -2,6 +2,7 @@ import { Router } from "express";
 import { z } from "zod";
 import { pool } from "./db.js";
 import { authenticate } from "./auth.js";
+import { createNotification, notificationQueue } from "./worker.js";
 
 const updateSchema = z.object({
   title: z.string().trim().min(1).max(200).optional(),
@@ -42,8 +43,11 @@ taskRouter.patch("/:id", async (request, response, next) => {
     const task = update.rows[0];
     const diff = { title: fields.title, description: fields.description, status: fields.status, assigneeId: fields.assigneeId };
     const event = await client.query("INSERT INTO task_events (org_id, task_id, task_version, actor_id, diff) VALUES ($1, $2, $3, $4, $5) RETURNING id", [user.orgId, task.id, task.version, user.id, diff]);
-    if (task.assignee_id) await client.query("INSERT INTO notifications (org_id, event_id, recipient_id) VALUES ($1, $2, $3) ON CONFLICT (event_id, recipient_id) DO NOTHING", [user.orgId, event.rows[0].id, task.assignee_id]);
+    let notificationId: string | undefined;
+    if (task.assignee_id) notificationId = await createNotification(client, user.orgId, event.rows[0].id, task.assignee_id);
     await client.query("COMMIT");
+    // BullMQ rejects custom IDs containing ':', so use a deterministic hyphenated key.
+    if (notificationId) await notificationQueue.add("deliver", { notificationId }, { jobId: `${event.rows[0].id}-${task.assignee_id}`, attempts: 3, backoff: { type: "exponential", delay: 1000 } });
     return response.json({ data: task });
   } catch (error) {
     await client.query("ROLLBACK");

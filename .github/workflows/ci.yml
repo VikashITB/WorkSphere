@@ -20,6 +20,23 @@ jobs:
 
   api:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: worksphere
+          POSTGRES_USER: worksphere
+          POSTGRES_PASSWORD: worksphere
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U worksphere -d worksphere"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s --health-timeout 5s --health-retries 10
     defaults: { run: { working-directory: apps/api } }
     steps:
       - uses: actions/checkout@v4
@@ -29,6 +46,13 @@ jobs:
         working-directory: .
       - run: npm run build
         working-directory: apps/api
+      - run: npm run migrate --workspace apps/api
+        env:
+          DATABASE_URL: postgres://worksphere:worksphere@localhost:5432/worksphere
+      - run: npm run test:integration --workspace apps/api
+        env:
+          DATABASE_URL: postgres://worksphere:worksphere@localhost:5432/worksphere
+          REDIS_URL: redis://localhost:6379
 
   analytics:
     runs-on: ubuntu-latest
