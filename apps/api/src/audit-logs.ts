@@ -4,7 +4,7 @@ import { pool } from "./db.js";
 import { requireRole } from "./rbac.js";
 
 export const auditLogRouter = Router();
-auditLogRouter.use(authenticate, requireRole("owner", "auditor"));
+auditLogRouter.use(authenticate, requireRole("platform_admin", "owner", "auditor"));
 auditLogRouter.get("/", async (_request, response, next) => {
   try {
     const user = response.locals.user as { orgId: string };

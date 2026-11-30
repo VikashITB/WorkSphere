@@ -2,6 +2,7 @@ import { Router } from "express";
 import { z } from "zod";
 import { pool } from "./db.js";
 import { authenticate } from "./auth.js";
+import { requireRole } from "./rbac.js";
 import { createNotification, notificationQueue } from "./worker.js";
 
 const updateSchema = z.object({
@@ -15,7 +16,7 @@ const updateSchema = z.object({
 export const taskRouter = Router();
 taskRouter.use(authenticate);
 
-taskRouter.get("/", async (_request, response, next) => {
+taskRouter.get("/", requireRole("platform_admin", "owner", "project_manager", "member", "auditor"), async (_request, response, next) => {
   try {
     const user = response.locals.user as { orgId: string };
     const result = await pool.query("SELECT * FROM tasks WHERE org_id = $1 ORDER BY created_at DESC", [user.orgId]);
@@ -25,7 +26,7 @@ taskRouter.get("/", async (_request, response, next) => {
   }
 });
 
-taskRouter.patch("/:id", async (request, response, next) => {
+taskRouter.patch("/:id", requireRole("platform_admin", "owner", "project_manager", "member"), async (request, response, next) => {
   const input = updateSchema.safeParse(request.body);
   if (!input.success) return response.status(400).json({ error: { code: "VALIDATION_ERROR", message: "Invalid task update.", requestId: response.locals.requestId } });
   const client = await pool.connect();

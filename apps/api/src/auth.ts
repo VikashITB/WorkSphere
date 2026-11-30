@@ -24,13 +24,13 @@ export const authRouter = Router();
 authRouter.post("/login", async (request, response, next) => {
   try {
     const input = loginSchema.parse(request.body);
-    const result = await pool.query("SELECT u.id, u.password_hash, m.org_id, m.role FROM users u JOIN memberships m ON m.user_id = u.id WHERE u.email = $1 LIMIT 1", [input.email]);
-    const user = result.rows[0] as { id: string; password_hash: string; org_id: string; role: string } | undefined;
+    const result = await pool.query("SELECT u.id, u.password_hash, u.platform_role, m.org_id, m.role FROM users u JOIN memberships m ON m.user_id = u.id WHERE u.email = $1 LIMIT 1", [input.email]);
+    const user = result.rows[0] as { id: string; password_hash: string; platform_role: string; org_id: string; role: string } | undefined;
     if (!user || !(await argon2.verify(user.password_hash, input.password))) return response.status(401).json({ error: { code: "INVALID_CREDENTIALS", message: "Invalid email or password.", requestId: response.locals.requestId } });
     const refresh = issueRefreshToken();
     const familyId = crypto.randomUUID();
     await pool.query("INSERT INTO refresh_tokens (user_id, token_hash, family_id, expires_at) VALUES ($1, $2, $3, now() + interval '30 days')", [user.id, hashRefreshToken(refresh), familyId]);
-    return response.json({ accessToken: signAccessToken(user.id, user.org_id, user.role), refreshToken: refresh });
+    return response.json({ accessToken: signAccessToken(user.id, user.org_id, user.platform_role === "platform_admin" ? "platform_admin" : user.role), refreshToken: refresh });
   } catch (error) {
     return next(error);
   }
@@ -42,8 +42,8 @@ authRouter.post("/refresh", async (request, response, next) => {
   try {
     const { refreshToken } = refreshSchema.parse(request.body);
     await client.query("BEGIN");
-    const result = await client.query("SELECT rt.id, rt.user_id, rt.family_id, rt.expires_at, rt.revoked_at, m.org_id, m.role FROM refresh_tokens rt JOIN memberships m ON m.user_id = rt.user_id WHERE rt.token_hash = $1 FOR UPDATE", [hashRefreshToken(refreshToken)]);
-    const token = result.rows[0] as { id: string; user_id: string; family_id: string; expires_at: Date; revoked_at: Date | null; org_id: string; role: string } | undefined;
+    const result = await client.query("SELECT rt.id, rt.user_id, rt.family_id, rt.expires_at, rt.revoked_at, u.platform_role, m.org_id, m.role FROM refresh_tokens rt JOIN users u ON u.id = rt.user_id JOIN memberships m ON m.user_id = rt.user_id WHERE rt.token_hash = $1 FOR UPDATE", [hashRefreshToken(refreshToken)]);
+    const token = result.rows[0] as { id: string; user_id: string; family_id: string; expires_at: Date; revoked_at: Date | null; platform_role: string; org_id: string; role: string } | undefined;
     if (!token || token.revoked_at || token.expires_at < new Date()) {
       if (token?.family_id) await client.query("UPDATE refresh_tokens SET revoked_at = now() WHERE family_id = $1", [token.family_id]);
       await client.query("COMMIT");
@@ -53,7 +53,7 @@ authRouter.post("/refresh", async (request, response, next) => {
     await client.query("UPDATE refresh_tokens SET revoked_at = now() WHERE id = $1", [token.id]);
     await client.query("INSERT INTO refresh_tokens (user_id, token_hash, family_id, expires_at) VALUES ($1, $2, $3, now() + interval '30 days')", [token.user_id, hashRefreshToken(replacement), token.family_id]);
     await client.query("COMMIT");
-    return response.json({ accessToken: signAccessToken(token.user_id, token.org_id, token.role), refreshToken: replacement });
+    return response.json({ accessToken: signAccessToken(token.user_id, token.org_id, token.platform_role === "platform_admin" ? "platform_admin" : token.role), refreshToken: replacement });
   } catch (error) {
     await client.query("ROLLBACK");
     return next(error);
