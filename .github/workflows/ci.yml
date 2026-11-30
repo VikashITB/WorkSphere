@@ -27,13 +27,13 @@ jobs:
           POSTGRES_DB: worksphere
           POSTGRES_USER: worksphere
           POSTGRES_PASSWORD: worksphere
-        ports: ["5432:5432"]
+        ports: ["15432:5432"]
         options: >-
           --health-cmd "pg_isready -U worksphere -d worksphere"
           --health-interval 5s --health-timeout 5s --health-retries 10
       redis:
         image: redis:7-alpine
-        ports: ["6379:6379"]
+        ports: ["16379:6379"]
         options: >-
           --health-cmd "redis-cli ping"
           --health-interval 5s --health-timeout 5s --health-retries 10
@@ -48,11 +48,16 @@ jobs:
         working-directory: apps/api
       - run: npm run migrate --workspace apps/api
         env:
-          DATABASE_URL: postgres://worksphere:worksphere@localhost:5432/worksphere
+          DATABASE_URL: postgres://worksphere:worksphere@localhost:15432/worksphere
+          REDIS_URL: redis://localhost:16379
+      - run: npm run seed --workspace apps/api
+        env:
+          DATABASE_URL: postgres://worksphere:worksphere@localhost:15432/worksphere
+          REDIS_URL: redis://localhost:16379
       - run: npm run test:integration --workspace apps/api
         env:
-          DATABASE_URL: postgres://worksphere:worksphere@localhost:5432/worksphere
-          REDIS_URL: redis://localhost:6379
+          DATABASE_URL: postgres://worksphere:worksphere@localhost:15432/worksphere
+          REDIS_URL: redis://localhost:16379
 
   analytics:
     runs-on: ubuntu-latest
@@ -63,3 +68,19 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install -r requirements.txt
       - run: pytest
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: apps/api
+          file: apps/api/Dockerfile
+          push: false
+      - uses: docker/build-push-action@v6
+        with:
+          context: apps/web
+          file: apps/web/Dockerfile
+          push: false
