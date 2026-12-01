@@ -164,7 +164,7 @@ pytest apps/analytics
 npm --prefix apps/web test
 ```
 
-Default local ports: API `4000`, analytics `8000`, web `3000`, Postgres `15432`, and Redis `16379`. If a host port is already occupied, temporarily override that service's published port with a Compose override file; the container ports remain unchanged. Seed data is synthetic. Seeded logins (all use `demo-password`): `owner@acme.demo`, `manager@acme.demo`, and `member@globex.demo`.
+`npm --prefix apps/api run migrate` is idempotent: it records applied migration filenames in `schema_migrations`, so rerunning it safely applies nothing. Integration tests use a separate `worksphere_test` database and recreate it themselves. Default local ports: API `4000`, analytics `8000`, web `3000`, Postgres `15432`, and Redis `16379`. If a host port is already occupied, temporarily override that service's published port with a Compose override file; the container ports remain unchanged. Seed data is synthetic. Seeded logins (all use `demo-password`): `owner@acme.demo`, `manager@acme.demo`, and `member@globex.demo`.
 
 ---
 
