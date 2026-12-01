@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { z } from "zod";
 
-import { fetchTasks, getStoredAccessToken, TaskApiError, updateTask, type Task, type TaskStatus } from "@/lib/api/tasks";
+import { fetchTasks, TaskApiError, updateTask, type Task, type TaskStatus } from "@/lib/api/tasks";
 
 const taskFormSchema = z.object({
   title: z.string().trim().min(1, "Title is required.").max(200, "Title must be 200 characters or fewer."),
@@ -24,28 +24,21 @@ function valuesFromTask(task: Task): TaskFormValues {
 }
 
 export function TaskEditForm({ taskId, initialTask }: { taskId: string; initialTask?: Task }) {
-  const storedToken = getStoredAccessToken();
   const [task, setTask] = useState<Task | undefined>(initialTask);
   const [values, setValues] = useState<TaskFormValues>(initialTask ? valuesFromTask(initialTask) : { title: "", status: "todo" });
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
-  const [loadError, setLoadError] = useState(initialTask || storedToken ? "" : "An API access token is required. Store it as worksphere_access_token to load tasks.");
+  const [loadError, setLoadError] = useState("");
   const [saveError, setSaveError] = useState("");
   const [conflictTask, setConflictTask] = useState<Task | undefined>();
   const [saving, setSaving] = useState(false);
-  const [loading, setLoading] = useState(!initialTask && Boolean(storedToken));
+  const [loading, setLoading] = useState(!initialTask);
   const [saved, setSaved] = useState(false);
 
   async function loadLatest() {
-    const token = getStoredAccessToken();
-    if (!token) {
-      setLoadError("An API access token is required. Store it as worksphere_access_token to load tasks.");
-      setLoading(false);
-      return;
-    }
     setLoading(true);
     setLoadError("");
     try {
-      const tasks = await fetchTasks(token);
+      const tasks = await fetchTasks();
       const latest = tasks.find((item) => item.id === taskId);
       if (!latest) throw new Error("Task not found.");
       setTask(latest);
@@ -60,10 +53,10 @@ export function TaskEditForm({ taskId, initialTask }: { taskId: string; initialT
   }
 
   useEffect(() => {
-    if (!initialTask && storedToken) void Promise.resolve().then(() => loadLatest());
+    if (!initialTask) void Promise.resolve().then(() => loadLatest());
     // The task ID is the only input for this screen.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [initialTask, storedToken, taskId]);
+  }, [initialTask, taskId]);
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -80,14 +73,13 @@ export function TaskEditForm({ taskId, initialTask }: { taskId: string; initialT
       return;
     }
     setFieldErrors({});
-    const token = getStoredAccessToken();
-    if (!token || !task) {
+    if (!task) {
       setSaveError("This task is not ready to save.");
       return;
     }
     setSaving(true);
     try {
-      const updated = await updateTask(token, task.id, { ...parsed.data, expectedVersion: task.version });
+      const updated = await updateTask(task.id, { ...parsed.data, expectedVersion: task.version });
       setTask(updated);
       setValues(valuesFromTask(updated));
       setSaved(true);

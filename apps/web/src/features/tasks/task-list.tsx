@@ -1,17 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { fetchTasks, getStoredAccessToken, type Task } from "@/lib/api/tasks";
+import { fetchTasks, type Task } from "@/lib/api/tasks";
 
 export function TaskList({ editPath }: { editPath: string }) {
-  const storedToken = getStoredAccessToken();
   const [tasks, setTasks] = useState<Task[]>([]);
-  const [loading, setLoading] = useState(Boolean(storedToken));
-  const [error, setError] = useState(storedToken ? "" : "An API access token is required. Store it as worksphere_access_token to load tasks.");
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
   useEffect(() => {
-    if (storedToken) fetchTasks(storedToken).then(setTasks).catch((reason: unknown) => setError(reason instanceof Error ? reason.message : "Unable to load tasks.")).finally(() => setLoading(false));
-  }, [storedToken]);
+    fetchTasks().then(setTasks).catch((reason: unknown) => setError(reason instanceof Error ? reason.message : "Unable to load tasks.")).finally(() => setLoading(false));
+  }, []);
 
   if (loading) return <p role="status">Loading tasks…</p>;
   if (error) return <p role="alert">{error}</p>;

@@ -21,6 +21,8 @@ export interface WorkspaceSession {
   userId: string;
   role: WorkspaceRole;
   organizationId: string | null;
+  accessToken?: string;
+  refreshToken?: string;
 }
 
 function getSessionKey(): Uint8Array {
@@ -52,6 +54,8 @@ export async function createSession(
   const token = await new SignJWT({
     role: session.role,
     organizationId: session.organizationId,
+    accessToken: session.accessToken,
+    refreshToken: session.refreshToken,
   })
     .setProtectedHeader({ alg: "HS256" })
     .setSubject(session.userId)
@@ -101,6 +105,10 @@ export async function getSession(): Promise<WorkspaceSession | null> {
         typeof payload.organizationId === "string"
           ? payload.organizationId
           : null,
+      accessToken:
+        typeof payload.accessToken === "string" ? payload.accessToken : undefined,
+      refreshToken:
+        typeof payload.refreshToken === "string" ? payload.refreshToken : undefined,
     };
   } catch {
     return null;

@@ -40,7 +40,10 @@ services:
   web:
     build: ./apps/web
     environment:
+      API_URL: http://api:4000/api/v1
       NEXT_PUBLIC_API_URL: http://localhost:4000/api/v1
+      WORKSPHERE_SESSION_SECRET: ${WORKSPHERE_SESSION_SECRET:-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=}
+      WORKSPHERE_ENABLE_DEMO_AUTH: ${WORKSPHERE_ENABLE_DEMO_AUTH:-false}
     ports: ["3000:3000"]
     depends_on: [api]
 volumes:

@@ -22,7 +22,7 @@ flowchart LR
 
 | Component | Path | Responsibility | Does NOT do |
 |---|---|---|---|
-| Web | `apps/web` | Pages, forms, conflict messaging | Business rules or security decisions |
+| Web | `apps/web` | Real API login, httpOnly sessions, task pages and conflict messaging | Business rules or security decisions |
 | API | `apps/api` | All writes, auth, RBAC, tenancy, transactions, job enqueue | Heavy analytics |
 | Worker | `apps/api` (worker entry) [VERIFY] | Delivers notifications, retries, dead-letters | Business writes beyond notification status |
 | Analytics | `apps/analytics` | Project health and workload metrics | Writes to business data |
@@ -166,6 +166,8 @@ npm --prefix apps/web test
 ```
 
 `npm --prefix apps/api run migrate` is idempotent: it records applied migration filenames in `schema_migrations`, so rerunning it safely applies nothing. Integration tests use a separate `worksphere_test` database and recreate it themselves. Default local ports: API `4000`, analytics `8000`, web `3000`, Postgres `15432`, and Redis `16379`. If a host port is already occupied, temporarily override that service's published port with a Compose override file; the container ports remain unchanged. On Windows, use `127.0.0.1` in `.env` if `localhost` misbehaves. Seed data is synthetic. Seeded logins (all use `demo-password`): `owner@acme.demo`, `manager@acme.demo`, and `member@globex.demo`.
+
+The web app authenticates against the Express API, stores API tokens only in its httpOnly session cookie, and proxies task reads and updates server-side. Set `API_URL` for the server-side API endpoint; it falls back to `NEXT_PUBLIC_API_URL`. Demo authentication is a development-only mock and is disabled unless `WORKSPHERE_ENABLE_DEMO_AUTH=true`.
 
 ---
 

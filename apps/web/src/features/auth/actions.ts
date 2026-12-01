@@ -1,6 +1,8 @@
 ﻿"use server";
 
 import { redirect } from "next/navigation";
+import { decodeJwt } from "jose";
+import { z } from "zod";
 
 import {
   createSession,
@@ -43,6 +45,40 @@ const demoIdentities: Record<
   },
 };
 
+const demoRoleSchema = z.object({
+  role: z.enum(["platform_admin", "organization_owner", "project_manager", "team_member"]),
+});
+
+const apiUrl = (path: string) => `${process.env.API_URL ?? process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000/api/v1"}${path}`;
+
+function mapApiRole(role: unknown): { role: WorkspaceRole; organizationId: string | null } | null {
+  if (role === "platform_admin") return { role, organizationId: null };
+  if (role === "owner") return { role: "organization_owner", organizationId: null };
+  if (role === "project_manager") return { role, organizationId: null };
+  if (role === "member") return { role: "team_member", organizationId: null };
+  return null;
+}
+
+export async function login(_previousState: LoginState, formData: FormData): Promise<LoginState> {
+  const result = loginSchema.safeParse({ email: formData.get("email"), password: formData.get("password") });
+  if (!result.success) return { error: result.error.issues[0]?.message ?? "Enter your email and password." };
+  let destination: string;
+  try {
+    const response = await fetch(apiUrl("/auth/login"), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(result.data), cache: "no-store" });
+    if (!response.ok) return { error: "Unable to sign in with those credentials." };
+    const body = await response.json() as { accessToken?: unknown; refreshToken?: unknown };
+    if (typeof body.accessToken !== "string" || typeof body.refreshToken !== "string") return { error: "Unable to sign in right now." };
+    const claims = decodeJwt(body.accessToken);
+    const mapped = mapApiRole(claims.role);
+    if (!mapped || typeof claims.sub !== "string") return { error: "Your account is not supported by this web app." };
+    await createSession({ userId: claims.sub, role: mapped.role, organizationId: typeof claims.orgId === "string" ? claims.orgId : mapped.organizationId, accessToken: body.accessToken, refreshToken: body.refreshToken });
+    destination = destinations[mapped.role];
+  } catch {
+    return { error: "Unable to sign in right now." };
+  }
+  redirect(destination);
+}
+
 export async function demoLogin(
   _previousState: LoginState,
   formData: FormData
@@ -56,7 +92,7 @@ export async function demoLogin(
     };
   }
 
-  const result = loginSchema.safeParse({
+  const result = demoRoleSchema.safeParse({
     role: formData.get("role"),
   });
 

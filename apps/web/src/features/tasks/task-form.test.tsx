@@ -21,14 +21,13 @@ describe("TaskEditForm", () => {
   });
 
   it("sends the loaded expectedVersion on a successful save", async () => {
-    localStorage.setItem("worksphere_access_token", "token");
     const fetchMock = vi.spyOn(global, "fetch").mockResolvedValue(response({ data: { ...task, title: "Updated", version: 5 } }));
     render(<TaskEditForm taskId={task.id} initialTask={task} />);
     fireEvent.change(screen.getByLabelText("Title"), { target: { value: "Updated" } });
     fireEvent.change(screen.getByLabelText("Status"), { target: { value: "done" } });
     fireEvent.click(screen.getByRole("button", { name: "Save task" }));
     await waitFor(() => expect(fetchMock).toHaveBeenCalled());
-    expect(fetchMock).toHaveBeenCalledWith(expect.stringContaining(`/tasks/${task.id}`), expect.objectContaining({
+    expect(fetchMock).toHaveBeenCalledWith(`/api/tasks/${task.id}`, expect.objectContaining({
       method: "PATCH",
       body: JSON.stringify({ title: "Updated", status: "done", expectedVersion: 4 }),
     }));
@@ -36,7 +35,6 @@ describe("TaskEditForm", () => {
   });
 
   it("shows the conflict banner and reloads the latest task values and version", async () => {
-    localStorage.setItem("worksphere_access_token", "token");
     const latest = { ...task, title: "Changed by another user", status: "in_progress" as const, version: 5 };
     const fetchMock = vi.spyOn(global, "fetch")
       .mockResolvedValueOnce(response({ error: { message: "The task changed since it was loaded." }, current: latest }, false, 409))

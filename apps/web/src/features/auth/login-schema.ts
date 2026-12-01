@@ -1,12 +1,8 @@
 ﻿import { z } from "zod";
 
 export const loginSchema = z.object({
-  role: z.enum([
-    "platform_admin",
-    "organization_owner",
-    "project_manager",
-    "team_member",
-  ]),
+  email: z.string().trim().email("Enter a valid email address."),
+  password: z.string().min(1, "Enter your password."),
 });
 
 export type LoginInput = z.infer<typeof loginSchema>;

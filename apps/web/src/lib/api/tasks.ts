@@ -26,46 +26,28 @@ export class TaskApiError extends Error {
   }
 }
 
-function apiUrl(path: string): string {
-  const base = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000/api/v1";
-  return `${base}${path}`;
-}
-
-function authHeaders(accessToken: string): HeadersInit {
-  return {
-    Authorization: `Bearer ${accessToken}`,
-    "Content-Type": "application/json",
-  };
-}
-
 async function parseResponse(response: Response): Promise<Record<string, unknown>> {
   const body = await response.json().catch(() => ({}));
   if (!response.ok) {
+    if (response.status === 401 && typeof window !== "undefined") window.location.href = new URL("/login", window.location.origin).toString();
     const error = body.error as { message?: string } | undefined;
     throw new TaskApiError(error?.message ?? "The task request failed.", response.status, body.current as Task | undefined);
   }
   return body as Record<string, unknown>;
 }
 
-export async function fetchTasks(accessToken: string): Promise<Task[]> {
-  const response = await fetch(apiUrl("/tasks"), {
-    headers: authHeaders(accessToken),
-  });
+export async function fetchTasks(): Promise<Task[]> {
+  const response = await fetch("/api/tasks");
   const body = await parseResponse(response);
   return (body.data ?? []) as Task[];
 }
 
-export async function updateTask(accessToken: string, taskId: string, input: TaskUpdate): Promise<Task> {
-  const response = await fetch(apiUrl(`/tasks/${taskId}`), {
+export async function updateTask(taskId: string, input: TaskUpdate): Promise<Task> {
+  const response = await fetch(`/api/tasks/${taskId}`, {
     method: "PATCH",
-    headers: authHeaders(accessToken),
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify(input),
   });
   const body = await parseResponse(response);
   return body.data as Task;
-}
-
-export function getStoredAccessToken(): string | null {
-  if (typeof window === "undefined") return null;
-  return window.localStorage.getItem("worksphere_access_token");
 }
