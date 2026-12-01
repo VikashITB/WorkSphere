@@ -11,7 +11,9 @@
     "seed": "tsx src/seed.ts",
     "test": "node --test",
     "test:prepare": "tsx test/prepare-test-database.ts",
-    "test:integration": "npm run test:prepare && cross-env DATABASE_URL=postgres://worksphere:worksphere@localhost:15432/worksphere_test NODE_ENV=test JWT_ACCESS_SECRET=integration-test-secret node --experimental-vm-modules ../../node_modules/jest/bin/jest.js --runInBand --detectOpenHandles --forceExit"
+    "test:integration": "npm run test:prepare && cross-env DATABASE_URL=postgres://worksphere:worksphere@localhost:15432/worksphere_test NODE_ENV=test JWT_ACCESS_SECRET=integration-test-secret node --experimental-vm-modules ../../node_modules/jest/bin/jest.js --runInBand --detectOpenHandles --forceExit",
+    "demo-conflict": "tsx scripts/demo-conflict.ts",
+    "requeue-failed-job": "tsx scripts/requeue-failed-job.ts"
   },
   "dependencies": {
     "argon2": "^0.41.1",

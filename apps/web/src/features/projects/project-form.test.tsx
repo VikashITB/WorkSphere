@@ -67,31 +67,17 @@ describe("ProjectForm", () => {
   });
 
   it("accepts valid project details", async () => {
-    const logSpy = vi.spyOn(console, "log").mockImplementation(() => {});
+    const fetchMock = vi.spyOn(global, "fetch").mockResolvedValue(
+      new Response(JSON.stringify({ data: { id: "project-1", name: "WorkSphere Project", description: "Project management platform." } }), { status: 201 }),
+    );
 
-    try {
-      render(<ProjectForm />);
+    render(<ProjectForm />);
+    fireEvent.change(screen.getByLabelText(/project name/i), { target: { value: "WorkSphere Project" } });
+    fireEvent.change(screen.getByLabelText(/description/i), { target: { value: "Project management platform." } });
+    fireEvent.click(screen.getByRole("button", { name: /create project/i }));
 
-      fireEvent.change(screen.getByLabelText(/project name/i), {
-        target: { value: "WorkSphere Project" },
-      });
-
-      fireEvent.change(screen.getByLabelText(/description/i), {
-        target: { value: "Project management platform." },
-      });
-
-      fireEvent.click(
-        screen.getByRole("button", { name: /create project/i })
-      );
-
-      expect(
-        await screen.findByRole("status")
-      ).toHaveTextContent("Validation successful!");
-
-      expect(logSpy).toHaveBeenCalled();
-    } finally {
-      logSpy.mockRestore();
-    }
+    expect(await screen.findByRole("status")).toHaveTextContent("Project saved successfully!");
+    expect(fetchMock).toHaveBeenCalledWith("/api/projects", expect.objectContaining({ method: "POST" }));
   });
 
   it("resets the form fields", () => {

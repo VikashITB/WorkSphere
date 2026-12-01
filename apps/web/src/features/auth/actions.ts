@@ -115,6 +115,16 @@ export async function demoLogin(
 }
 
 export async function logout(): Promise<void> {
+  const { getSession } = await import("@/lib/auth/session");
+  const session = await getSession();
+  if (session?.refreshToken) {
+    await fetch(apiUrl("/auth/logout"), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ refreshToken: session.refreshToken }),
+      cache: "no-store",
+    }).catch(() => undefined);
+  }
   await deleteSession();
   redirect("/login");
 }

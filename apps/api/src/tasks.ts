@@ -48,7 +48,14 @@ taskRouter.patch("/:id", requireRole("platform_admin", "owner", "project_manager
     if (task.assignee_id) notificationId = await createNotification(client, user.orgId, event.rows[0].id, task.assignee_id);
     await client.query("COMMIT");
     // BullMQ rejects custom IDs containing ':', so use a deterministic hyphenated key.
-    if (notificationId) await notificationQueue.add("deliver", { notificationId }, { jobId: `${event.rows[0].id}-${task.assignee_id}`, attempts: 3, backoff: { type: "exponential", delay: 1000 } });
+    if (notificationId) {
+      try {
+        await notificationQueue.add("deliver", { notificationId }, { jobId: `${event.rows[0].id}-${task.assignee_id}`, attempts: 3, backoff: { type: "exponential", delay: 1000 } });
+      } catch {
+        // The transaction is already committed. The notification row remains pending
+        // and can be reconciled/re-enqueued by a queue recovery operation.
+      }
+    }
     return response.json({ data: task });
   } catch (error) {
     await client.query("ROLLBACK");

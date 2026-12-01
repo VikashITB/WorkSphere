@@ -15,12 +15,13 @@ import {
 } from "./project-schema";
 
 interface ProjectFormProps {
-  onSuccess?: (values: ProjectFormValues) => void;
+  onSuccess?: (values: ProjectFormValues, project?: { id: string; name: string; description: string }) => void;
   onCancel?: () => void;
 }
 
 export function ProjectForm({ onSuccess, onCancel }: ProjectFormProps) {
   const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
   const {
     register,
@@ -36,11 +37,26 @@ export function ProjectForm({ onSuccess, onCancel }: ProjectFormProps) {
     },
   });
 
-  function onSubmit(values: ProjectFormValues) {
-    console.log("Validated project:", values);
-    setSubmitted(true);
-    onSuccess?.(values);
-    reset({ name: "", description: "", priority: "medium" });
+  async function onSubmit(values: ProjectFormValues) {
+    setSubmitted(false);
+    setSubmitError("");
+    try {
+      const response = await fetch("/api/projects", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: values.name, description: values.description }),
+      });
+      const body = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        const error = body.error as { message?: string } | undefined;
+        throw new Error(error?.message ?? "Unable to create the project.");
+      }
+      setSubmitted(true);
+      onSuccess?.(values, body.data as { id: string; name: string; description: string });
+      reset({ name: "", description: "", priority: "medium" });
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : "Unable to create the project.");
+    }
   }
 
   function handleReset() {
@@ -60,7 +76,7 @@ export function ProjectForm({ onSuccess, onCancel }: ProjectFormProps) {
         </p>
       </div>
 
-      {submitted && (
+      {submitted && !submitError && (
         <div
           role="status"
           className="mb-6 flex gap-3 rounded-xl border border-green-200 bg-green-50 p-4"
@@ -68,13 +84,26 @@ export function ProjectForm({ onSuccess, onCancel }: ProjectFormProps) {
           <CheckCircle2 className="shrink-0 text-green-600" size={20} />
           <div>
             <p className="text-sm font-semibold text-green-800">
-              Validation successful!
+              Project saved successfully!
             </p>
             <p className="mt-1 text-xs text-green-700">
-              Form data passed validation. This is a local demonstration;
-              the project has not been saved to a database.
+              The project was saved to the workspace database.
             </p>
           </div>
+        </div>
+      )}
+
+      {submitError && (
+        <div
+          role="alert"
+          className="mb-6 rounded-xl border border-red-200 bg-red-50 p-4"
+        >
+          <p className="text-sm font-semibold text-red-800">
+            Submission error
+          </p>
+          <p className="mt-1 text-xs text-red-700">
+            {submitError}
+          </p>
         </div>
       )}
 

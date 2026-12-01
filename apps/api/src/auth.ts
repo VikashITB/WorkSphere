@@ -62,6 +62,17 @@ authRouter.post("/refresh", async (request, response, next) => {
   }
 });
 
+authRouter.post("/logout", async (request, response, next) => {
+  try {
+    const input = refreshSchema.safeParse(request.body);
+    if (!input.success) return response.status(400).json({ error: { code: "VALIDATION_ERROR", message: "A refresh token is required.", requestId: response.locals.requestId } });
+    await pool.query("WITH target AS (SELECT family_id FROM refresh_tokens WHERE token_hash = $1) UPDATE refresh_tokens r SET revoked_at = COALESCE(r.revoked_at, now()) FROM target t WHERE r.family_id = t.family_id", [hashRefreshToken(input.data.refreshToken)]);
+    return response.status(204).send();
+  } catch (error) {
+    return next(error);
+  }
+});
+
 export const authenticate: RequestHandler = (request, response, next) => {
   const value = request.header("authorization");
   if (!value?.startsWith("Bearer ")) return response.status(401).json({ error: { code: "UNAUTHENTICATED", message: "Authentication is required.", requestId: response.locals.requestId } });
