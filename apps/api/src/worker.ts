@@ -3,10 +3,10 @@ import { Redis } from "ioredis";
 import { Queue } from "bullmq";
 import type { PoolClient } from "pg";
 import { pool } from "./db.js";
-import { REDIS_URL } from "./config.js";
+import { NOTIFICATION_QUEUE_NAME, REDIS_URL } from "./config.js";
 
 const connection = new Redis(REDIS_URL, { maxRetriesPerRequest: null });
-export const notificationQueue = new Queue("notifications", { connection });
+export const notificationQueue = new Queue(NOTIFICATION_QUEUE_NAME, { connection });
 
 export async function createNotification(client: PoolClient, orgId: string, eventId: string, recipientId: string): Promise<string | undefined> {
   const result = await client.query("INSERT INTO notifications (org_id, event_id, recipient_id) VALUES ($1, $2, $3) ON CONFLICT (event_id, recipient_id) DO NOTHING RETURNING id", [orgId, eventId, recipientId]);
@@ -20,7 +20,7 @@ export async function processNotification(notificationId: string): Promise<{ del
   return { delivered: true };
 }
 
-export const notificationWorker = new Worker("notifications", async (job) => {
+export const notificationWorker = new Worker(NOTIFICATION_QUEUE_NAME, async (job) => {
   const { notificationId } = job.data as { notificationId: string };
   return processNotification(notificationId);
 }, { connection, settings: { backoffStrategy: (attemptsMade) => Math.min(30_000, 2 ** attemptsMade * 1_000) } });

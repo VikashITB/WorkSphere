@@ -40,7 +40,7 @@ describe("notification dead-letter and requeue", () => {
       await notificationQueue.add("deliver", { notificationId: notification.rows[0].id }, { jobId, attempts: 2, backoff: { type: "fixed", delay: 10 } });
       const failed = await waitForFailedJob();
       const failedRow = await pool.query("SELECT queue_name, payload, error_message, attempts, failed_at FROM failed_jobs WHERE id = $1", [failed.id]);
-      expect(failedRow.rows[0]).toMatchObject({ queue_name: "notifications", payload: { notificationId: notification.rows[0].id }, error_message: "forced notification failure", attempts: 2 });
+      expect(failedRow.rows[0]).toMatchObject({ queue_name: "notifications-test", payload: { notificationId: notification.rows[0].id }, error_message: "forced notification failure", attempts: 2 });
       expect(failedRow.rows[0].failed_at).not.toBeNull();
       await pool.query("DROP TRIGGER worksphere_fail_notification_update_trigger ON notifications");
       await pool.query("DROP FUNCTION worksphere_fail_notification_update()");
