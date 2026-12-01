@@ -26,5 +26,7 @@ export const notificationWorker = new Worker("notifications", async (job) => {
 
 notificationWorker.on("failed", async (job, error) => {
   if (!job) return;
-  await pool.query("INSERT INTO failed_jobs (job_id, queue_name, payload, error_message) VALUES ($1, $2, $3, $4) ON CONFLICT (job_id) DO UPDATE SET error_message = EXCLUDED.error_message", [job.id ?? job.name, job.queueName, job.data, error.message]);
+  const maxAttempts = job.opts.attempts ?? 1;
+  if (job.attemptsMade < maxAttempts) return;
+  await pool.query("INSERT INTO failed_jobs (job_id, queue_name, payload, error_message, attempts) VALUES ($1, $2, $3, $4, $5) ON CONFLICT (job_id) DO UPDATE SET error_message = EXCLUDED.error_message, attempts = EXCLUDED.attempts, failed_at = now()", [job.id ?? job.name, job.queueName, job.data, error.message, job.attemptsMade]);
 });
