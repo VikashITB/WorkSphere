@@ -3,8 +3,9 @@ import { Redis } from "ioredis";
 import { Queue } from "bullmq";
 import type { PoolClient } from "pg";
 import { pool } from "./db.js";
+import { REDIS_URL } from "./config.js";
 
-const connection = new Redis(process.env.REDIS_URL ?? "redis://localhost:6379", { maxRetriesPerRequest: null });
+const connection = new Redis(REDIS_URL, { maxRetriesPerRequest: null });
 export const notificationQueue = new Queue("notifications", { connection });
 
 export async function createNotification(client: PoolClient, orgId: string, eventId: string, recipientId: string): Promise<string | undefined> {

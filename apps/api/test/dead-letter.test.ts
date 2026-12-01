@@ -4,8 +4,9 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from "@jest/glo
 import { pool } from "../src/db.js";
 import { notificationQueue, notificationWorker } from "../src/worker.js";
 import { requeueFailedJob } from "../scripts/requeue-failed-job.js";
+import { REDIS_URL } from "../src/config.js";
 
-const redis = new Redis(process.env.REDIS_URL ?? "redis://localhost:6379");
+const redis = new Redis(REDIS_URL);
 
 async function waitForFailedJob(): Promise<{ id: string; job_id: string }> {
   for (let attempt = 0; attempt < 40; attempt += 1) {
@@ -19,7 +20,6 @@ async function waitForFailedJob(): Promise<{ id: string; job_id: string }> {
 describe("notification dead-letter and requeue", () => {
   beforeAll(async () => {
     expect(await redis.ping()).toBe("PONG");
-    await pool.query("ALTER TABLE failed_jobs ADD COLUMN IF NOT EXISTS attempts integer NOT NULL DEFAULT 0");
   });
   beforeEach(async () => {
     await pool.query("TRUNCATE notifications, task_events, comments, tasks, projects, audit_logs, refresh_tokens, memberships, users, organizations, failed_jobs RESTART IDENTITY CASCADE");

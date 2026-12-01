@@ -1,12 +1,13 @@
 import { describe, expect, it } from "@jest/globals";
 import pg from "pg";
 import { runMigrations } from "../src/migrate.js";
+import { DATABASE_URL } from "../src/config.js";
 
 const { Pool } = pg;
 
 describe("migration runner", () => {
   it("runs twice and applies nothing on the second run", async () => {
-    const source = new URL(process.env.DATABASE_URL as string);
+    const source = new URL(DATABASE_URL);
     const migrationDatabase = "worksphere_migration_test";
     const adminUrl = new URL(source);
     adminUrl.pathname = "/postgres";

@@ -5,10 +5,11 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from "@jest/glo
 import { app } from "../src/app.js";
 import { pool } from "../src/db.js";
 import { createNotification, notificationQueue, processNotification, notificationWorker } from "../src/worker.js";
+import { REDIS_URL } from "../src/config.js";
 
 type Fixture = { orgA: string; orgB: string; ownerId: string; memberId: string; projectA: string; taskA: string; taskB: string };
 let fixture: Fixture;
-const redis = new Redis(process.env.REDIS_URL ?? "redis://localhost:6379");
+const redis = new Redis(REDIS_URL);
 
 async function resetFixture(): Promise<void> {
   await pool.query("TRUNCATE notifications, task_events, comments, tasks, projects, audit_logs, refresh_tokens, memberships, users, organizations, failed_jobs RESTART IDENTITY CASCADE");

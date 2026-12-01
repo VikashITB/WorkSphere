@@ -146,6 +146,7 @@ Other suites: FastAPI pytest (health, readiness, auth, validation), web componen
 cp .env.example .env
 npm ci
 docker compose up --build -d    # postgres, redis, api, analytics, web
+docker compose ps               # wait until postgres and redis show healthy
 # migrate and seed
 npm --prefix apps/api run migrate
 npm --prefix apps/api run seed
@@ -164,7 +165,7 @@ pytest apps/analytics
 npm --prefix apps/web test
 ```
 
-`npm --prefix apps/api run migrate` is idempotent: it records applied migration filenames in `schema_migrations`, so rerunning it safely applies nothing. Integration tests use a separate `worksphere_test` database and recreate it themselves. Default local ports: API `4000`, analytics `8000`, web `3000`, Postgres `15432`, and Redis `16379`. If a host port is already occupied, temporarily override that service's published port with a Compose override file; the container ports remain unchanged. Seed data is synthetic. Seeded logins (all use `demo-password`): `owner@acme.demo`, `manager@acme.demo`, and `member@globex.demo`.
+`npm --prefix apps/api run migrate` is idempotent: it records applied migration filenames in `schema_migrations`, so rerunning it safely applies nothing. Integration tests use a separate `worksphere_test` database and recreate it themselves. Default local ports: API `4000`, analytics `8000`, web `3000`, Postgres `15432`, and Redis `16379`. If a host port is already occupied, temporarily override that service's published port with a Compose override file; the container ports remain unchanged. On Windows, use `127.0.0.1` in `.env` if `localhost` misbehaves. Seed data is synthetic. Seeded logins (all use `demo-password`): `owner@acme.demo`, `manager@acme.demo`, and `member@globex.demo`.
 
 ---
 

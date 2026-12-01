@@ -2,11 +2,11 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import pg from "pg";
+import { DATABASE_URL } from "./config.js";
 
 const { Pool } = pg;
 
-export async function runMigrations(databaseUrl = process.env.DATABASE_URL): Promise<{ applied: string[]; skipped: string[] }> {
-  if (!databaseUrl) throw new Error("DATABASE_URL is required.");
+export async function runMigrations(databaseUrl = DATABASE_URL): Promise<{ applied: string[]; skipped: string[] }> {
   const pool = new Pool({ connectionString: databaseUrl });
   const client = await pool.connect();
   const applied: string[] = [];

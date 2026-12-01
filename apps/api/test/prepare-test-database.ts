@@ -1,8 +1,9 @@
 import pg from "pg";
+import { TEST_DATABASE_URL } from "../src/config.js";
 import { runMigrations } from "../src/migrate.js";
 
 const { Pool } = pg;
-const testUrl = process.env.TEST_DATABASE_URL ?? "postgres://worksphere:worksphere@localhost:15432/worksphere_test";
+const testUrl = TEST_DATABASE_URL;
 const parsed = new URL(testUrl);
 const adminUrl = new URL(testUrl);
 adminUrl.pathname = "/postgres";
