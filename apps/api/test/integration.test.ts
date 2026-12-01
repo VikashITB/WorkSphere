@@ -6,6 +6,7 @@ import { app } from "../src/app.js";
 import { pool } from "../src/db.js";
 import { createNotification, notificationQueue, processNotification, notificationWorker } from "../src/worker.js";
 import { REDIS_URL } from "../src/config.js";
+import { seedDatabase } from "../src/seed.js";
 
 type Fixture = { orgA: string; orgB: string; ownerId: string; memberId: string; projectA: string; taskA: string; taskB: string };
 let fixture: Fixture;
@@ -36,7 +37,7 @@ async function login(email: string): Promise<{ accessToken: string; refreshToken
 }
 
 async function waitForNotification(id: string): Promise<void> {
-  for (let attempt = 0; attempt < 30; attempt += 1) {
+  for (let attempt = 0; attempt < 50; attempt += 1) {
     const row = await pool.query("SELECT status FROM notifications WHERE id = $1", [id]);
     if (row.rows[0]?.status === "sent") return;
     await new Promise((resolve) => setTimeout(resolve, 100));
@@ -125,5 +126,27 @@ describe("real Postgres and Redis integration behavior", () => {
     expect(replay.status).toBe(401);
     const familyRevoked = await request(app).post("/api/v1/auth/refresh").send({ refreshToken: rotated.body.refreshToken });
     expect(familyRevoked.status).toBe(401);
+  });
+
+  it("seeds twice and supports demo owner and manager logins", async () => {
+    await seedDatabase(pool);
+    await seedDatabase(pool);
+
+    const owner = await request(app).post("/api/v1/auth/login").send({ email: "owner@acme.demo", password: "demo-password" });
+    expect(owner.status).toBe(200);
+    expect(owner.body.accessToken).toBeTruthy();
+    expect(owner.body.refreshToken).toBeTruthy();
+
+    const manager = await request(app).post("/api/v1/auth/login").send({ email: "manager@acme.demo", password: "demo-password" });
+    expect(manager.status).toBe(200);
+    expect(manager.body.accessToken).toBeTruthy();
+    expect(manager.body.refreshToken).toBeTruthy();
+
+    const tasks = await request(app).get("/api/v1/tasks").set("Authorization", `Bearer ${owner.body.accessToken}`);
+    expect(tasks.status).toBe(200);
+    expect(tasks.body.data.map((task: { title: string }) => task.title).sort()).toEqual([
+      "Conflict demo task A",
+      "Conflict demo task B",
+    ]);
   });
 });

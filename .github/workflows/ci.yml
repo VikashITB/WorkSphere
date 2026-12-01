@@ -52,6 +52,7 @@ jobs:
       - run: npm run build --workspace apps/api
       - run: npm run migrate --workspace apps/api
       - run: npm run seed --workspace apps/api
+      - run: npm run seed --workspace apps/api
       - run: npm run test:integration --workspace apps/api
 
   analytics:
